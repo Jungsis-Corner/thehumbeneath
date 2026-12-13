@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hum Beneath – Handbook</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm;
+    @bottom-center { content: counter(page); font: 9pt Georgia, serif; color: #555; } }
+  @page :first { @bottom-center { content: ""; } }
+  :root { --ink:#1d1a16; --paper:#f4ecd8; --accent:#7a3b1d; --rule:#b9a57a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#ddd; color:var(--ink);
+    font: 11pt/1.45 Georgia, "Times New Roman", serif; }
+  .page { background:var(--paper); max-width:174mm; margin:8mm auto; padding:16mm 14mm 18mm;
+    box-shadow:0 0 6px #0006; }
+  h1 { font: small-caps 700 22pt Georgia, serif; color:var(--accent); text-align:center;
+    margin:0 0 2mm; letter-spacing:.04em; }
+  .motto { text-align:center; font-style:italic; margin:0 0 7mm; color:#4a4034; }
+  h2 { font: small-caps 700 14pt Georgia, serif; color:var(--accent);
+    border-bottom:1.5px solid var(--rule); padding-bottom:1mm; margin:7mm 0 3mm; break-after:avoid; }
+  h3 { font: 700 11.5pt Georgia, serif; margin:4mm 0 1mm; break-after:avoid; }
+  p { margin:0 0 2.5mm; text-align:justify; hyphens:auto; }
+  a { color:var(--accent); }
+  .elder { border-left:3px solid var(--accent); padding:1mm 0 1mm 4mm; margin:4mm 0;
+    font-style:italic; color:#3b3128; break-inside:avoid; }
+  table { border-collapse:collapse; width:100%; margin:3mm 0; font-size:10pt; break-inside:avoid; }
+  th, td { border:1px solid var(--rule); padding:1mm 2mm; text-align:center; vertical-align:top; }
+  th { background:#e6d9b8; }
+  td:first-child, th:first-child { text-align:left; }
+  figure { margin:3mm 0; break-inside:avoid; text-align:center; }
+  figure img { width:100%; max-width:128mm; height:auto; image-rendering:pixelated;
+    border:1.5px solid var(--rule); background:#000; }
+  figure.cover img { max-width:120mm; }
+  figcaption { font-size:9.5pt; text-align:center; color:#5a4d38; margin-top:1mm; }
+  .tip { background:#e9dcb9; border:1px solid var(--rule); padding:2mm 3mm; margin:3mm 0;
+    font-size:10pt; break-inside:avoid; }
+  .tip b { color:var(--accent); }
+  .warn { background:#ecd2c4; border:1.5px solid var(--accent); padding:2mm 3mm; margin:3mm 0;
+    font-size:10pt; break-inside:avoid; }
+  kbd { font:9.5pt monospace; border:1px solid #888; border-radius:2px; padding:0 1mm;
+    background:#fff8; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size:9.5pt; }
+  pre { background:#e9dcb9; border:1px solid var(--rule); padding:2mm 3mm; margin:3mm 0;
+    white-space:pre-wrap; break-inside:avoid; }
+  section { break-before:auto; margin-top:10mm; }
+  #contents, #k1, #appendix { break-before:page; margin-top:0; }
+  section h1 { break-after:avoid; }
+  p, li { orphans:3; widows:3; }
+  li { break-inside:avoid; }
+  .cover { text-align:center; padding-top:14mm; }
+  .cover p { text-align:center; }
+  .cover h1 { font-size:34pt; line-height:1.1; margin-bottom:5mm; }
+  .cover .sub { font-style:italic; font-size:13pt; margin-bottom:10mm; color:#4a4034; }
+  .cover .small { font-size:10pt; color:#5a4d38; margin-top:12mm; text-align:center; }
+  ol.toc { padding-left:8mm; line-height:1.9; }
+  ol.toc a { text-decoration:none; }
+  ul, ol { margin:0 0 2.5mm; padding-left:6mm; } li { margin-bottom:1mm; }
+  td.l, th.l { text-align:left; }
+  @media print {
+    body { background:none; }
+    .page { margin:0; padding:0; box-shadow:none; max-width:none; background:none; }
+    html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { background:var(--paper); }
+  }
+</style>
+</head>
+<body>
+<div class="page"><section style="break-before:auto" class="cover">
+<h1>THE HUM<br>BENEATH</h1>
+<p class="sub">A dungeon adventure for the Sinclair QL</p>
+<figure class="cover"><img src="img/en/title.png" alt="Title screen of The Hum Beneath"><figcaption>The title screen.</figcaption></figure>
+<p class="small">Handbook · Version v1.12-beta2 (first public beta)<br>Idea: Jungsi · Code: Claude and Jungsi · www.jungsi.de</p>
+</section>
+<section id="contents">
+<h1>Contents</h1>
+<ol class="toc">
+<li><a href="#k1">Welcome</a></li>
+<li><a href="#k2">Quick start and package</a></li>
+<li><a href="#k3">Installation</a></li>
+<li><a href="#k4">Controls</a></li>
+<li><a href="#k5">The screen</a></li>
+<li><a href="#k6">The four cats</a></li>
+<li><a href="#k7">Combat</a></li>
+<li><a href="#k8">Wounds and healing</a></li>
+<li><a href="#k9">Pack and items</a></li>
+<li><a href="#k10">Exploring</a></li>
+<li><a href="#k11">Saving and loading</a></li>
+<li><a href="#k12">Results page and points</a></li>
+<li><a href="#k13">The Elders' advice</a></li>
+<li><a href="#k14">Join in: beta test and feedback</a></li>
+<li><a href="#k15">About this game</a></li>
+<li><a href="#appendix">Appendix: The levels at a glance (spoiler warning)</a></li>
+</ol>
+</section>
+<section id="k1">
+<h1>1. Welcome</h1>
+<p class="motto">A deep sound beneath the moor</p>
+<p>The Emberfen Clan lives at the edge of a moor, beside an abandoned farmstead. Every spring
+the thaw brings fog, frogs and good hunting. This year it also brings the <b>Hum</b>: a deep,
+steady sound from under the earth that only the young can hear.</p>
+<p>The elders tell of the <b>Deepwardens</b>, who walked below the earth generations ago and
+never came home. Nobody knows why they left. Nobody has followed them.</p>
+<p>Tonight four young cats slip past the camp border. The cellar door of the farmstead is open.
+You lead them down, step by step through eight levels, to whatever is calling from below.</p>
+<h2>What awaits you</h2>
+<ul>
+<li>A turn-based role-playing game in first person: the picture changes only when you take a
+step or turn.</li>
+<li>Four cats with fixed roles that must work together.</li>
+<li>Eight levels with their own enemies, hazards and puzzles. Not every level has a guardian of
+its own.</li>
+<li>Scratch-Marks of the Deepwardens that tell what happened below.</li>
+<li>Three different endings. Which one you reach depends on how you play.</li>
+</ul>
+<div class="elder">“Whoever goes down should not only be able to strike. They should listen.” – an Elder</div>
+<p>The game is written in 68000 assembler for the Sinclair QL and runs in Mode 8
+(256 × 256 pixels, eight colours). You switch between English and German in the title menu.</p>
+<h2>A first public beta</h2>
+<div class="tip"><b>Version v1.12-beta2</b> is the first publicly released version. It is a test
+version: there may be errors, so save often. You do not need any experience with dungeon
+crawlers to take part – on the contrary, newcomers help us most. Even an impression from the
+first half hour is valuable (see chapter 14).</div>
+</section>
+<section id="k2">
+<h1>2. Quick start and package</h1>
+<h2>What you need</h2>
+<ul>
+<li>A Sinclair QL, an emulator or an FPGA clone with at least <b>384 KB</b> of memory
+(on the MiSTer set RAM to 640 KB).</li>
+<li>A way to attach the game files as a drive (<b>win1_</b>, a directory or an image).</li>
+</ul>
+<h2>Which folder is yours?</h2>
+<table>
+<tr><th class="l">You use …</th><th class="l">Take …</th><th class="l">Chapter</th></tr>
+<tr><td>Q-emuLator (Windows)</td><td class="l">folder <b>Q-emuLator</b>, attached as WIN1</td><td class="l">3.1</td></tr>
+<tr><td>MiSTer (QL core)</td><td class="l"><b>WIN-Image/thehum.win</b></td><td class="l">3.2</td></tr>
+<tr><td>sQLux</td><td class="l"><b>WIN-Image/thehum.win</b>, or the folder <b>Q-emuLator</b> as a directory</td><td class="l">3.3</td></tr>
+<tr><td>QPC2</td><td class="l"><b>WIN-Image/thehum.win</b></td><td class="l">3.4</td></tr>
+<tr><td>Original hardware</td><td class="l">depends on your mass storage</td><td class="l">3.5</td></tr>
+</table>
+<h2>The layout of the package</h2>
+<table>
+<tr><th class="l">Folder / file</th><th class="l">Contents</th></tr>
+<tr><td>START_HERE.txt</td><td class="l">quick start in German and English</td></tr>
+<tr><td>WIN-Image/thehum.win</td><td class="l">drive image with BOOT and game</td></tr>
+<tr><td>Q-emuLator/</td><td class="l">all game files loose, with a BOOT for Q-emuLator; usable as a directory</td></tr>
+<tr><td>Docs/</td><td class="l">this handbook (HTML and PDF, German and English), help list, manual, feedback sheet</td></tr>
+<tr><td>LICENSE</td><td class="l">licence</td></tr>
+</table>
+<h2>The game files in the Q-emuLator folder</h2>
+<table>
+<tr><th class="l">File</th><th class="l">Contents</th></tr>
+<tr><td>boot</td><td class="l">start file for Q-emuLator</td></tr>
+<tr><td>thehum</td><td class="l">game for starting directly (EXEC)</td></tr>
+<tr><td>LOADER_bas, INSTALL_bas</td><td class="l">SuperBASIC starters</td></tr>
+<tr><td>hum_bin</td><td class="l">raw program without a file header</td></tr>
+<tr><td>hum_txt, hum_tde</td><td class="l">texts English, German</td></tr>
+<tr><td>hum_l1 … hum_l8</td><td class="l">the eight levels</td></tr>
+<tr><td>hum_w1 … hum_w8, hum_s1 … hum_s8, hum_scr, hum_p0 … hum_p3</td><td class="l">walls, enemy pictures, title and ending pictures</td></tr>
+<tr><td>hum_sv0 … hum_sv4, hum_cfg</td><td class="l">saves and settings (created while you play)</td></tr>
+</table>
+<p>All files must be on the same drive. The game looks for them in the default directory, then on
+win1_, flp1_ and mdv1_.</p>
+<h2>What has been tested</h2>
+<table>
+<tr><th class="l">System</th><th class="l">Status</th></tr>
+<tr><td>sQLux on Linux, 384 and 640 KB</td><td class="l">tested (play, save, load, WIN image and directory)</td></tr>
+<tr><td>Q-emuLator on Windows</td><td class="l">version 4.3.1 (JS ROM, 384 KB, folder as WIN1) tested: autostart, play, save and load, language switch, quit and restart; the WIN image directly under Q-emuLator is untested</td></tr>
+<tr><td>MiSTer, QL core with the QL-SD ROM, 640 KB</td><td class="l">an earlier development build ran there; this version has not been checked on the MiSTer yet</td></tr>
+<tr><td>QPC2, real QL hardware, QL-SD</td><td class="l">not tested, expected to work</td></tr>
+<tr><td>Joystick / gamepad</td><td class="l">built in (see chapter 4); tested with the keys the emulator maps, no real joystick</td></tr>
+</table>
+</section>
+<section id="k3">
+<h1>3. Installation</h1>
+<p>In short: attach the directory or the image as <b>win1_</b>, at least 384 KB RAM, restart.
+The details depend on the system.</p>
+<h2 id="k31">3.1 Q-emuLator on Windows</h2>
+<ol>
+<li>Unpack the ZIP.</li>
+<li>Start Q-emuLator.</li>
+<li>Attach the folder <b>Q-emuLator</b> from the package as <b>WIN1</b> (in the emulator's
+settings for mass storage or hard disks; the names of the menu items depend on the version).</li>
+<li>Set at least <b>384 KB</b> of RAM.</li>
+<li>Restart the emulated QL.</li>
+<li>Press <kbd>F1</kbd> or <kbd>F2</kbd>.</li>
+<li>The game starts by itself through the file <b>boot</b>.</li>
+</ol>
+<p>If it does not start by itself, type:</p>
+<pre>LRUN win1_LOADER_bas</pre>
+<p>or alternatively:</p>
+<pre>LRUN win1_INSTALL_bas</pre>
+<div class="warn"><b>Not recommended:</b> <code>EXEC_W win1_thehum</code> did not work in the tested
+Q-emuLator configuration. Use the autostart or one of the two LRUN commands.</div>
+<p>The game keeps saves (hum_sv0 … hum_sv4) and settings (hum_cfg) on the drive it was started
+from, that is, in the attached folder. This was confirmed with Q-emuLator 4.3.1.
+Back the folder up before you install a new version.</p>
+<p>If you quit the game and start it again, a second start without restarting the emulated QL
+may fail because the loader reserves memory. Restart the emulated QL in that case.</p>
+<h2 id="k32">3.2 MiSTer</h2>
+<p>The normal OS ROM of the QL core does not know <b>win1_</b>. You need a ROM with the QL-SD driver:</p>
+<ol>
+<li>Download <b>MiSTer_QL_OS_qlsd109.zip</b> from www.kilgus.net/soft, unpack it and
+copy all files to <b>/media/fat/QL</b>.</li>
+<li>Copy <b>WIN-Image/thehum.win</b> there too.</li>
+<li>Start the MiSTer and choose the QL core.</li>
+<li>F12: set RAM to <b>640K</b>.</li>
+<li>F12: “Mount HD image”, then choose <b>thehum.win</b>.</li>
+<li>F12: “Load OS ROM”, then choose the ROM with the QL-SD driver.</li>
+<li>Press <kbd>F1</kbd> or <kbd>F2</kbd>: the game starts from win1_.</li>
+</ol>
+<p>An earlier development build ran on the MiSTer; this version has not been checked there yet.</p>
+<h2 id="k33">3.3 sQLux</h2>
+<p>sQLux on Linux is the platform the game was tested on. Two ways:</p>
+<ul>
+<li><b>Directory:</b> put the contents of the folder <b>Q-emuLator</b> in a directory and attach it as
+a drive (for example <code>DEVICE = MDV1,/path/to/folder/,qdos-like</code> in sqlux.ini), RAMTOP
+384 or more, then <code>EXEC_W mdv1_thehum</code>. With another drive, replace
+<code>mdv1_</code> with its name.</li>
+<li><b>WIN image:</b> <code>DEVICE = WIN1,/path/to/thehum.win,qdos-fs</code>. The image contains
+BOOT and starts by itself at power-up.</li>
+</ul>
+<div class="tip"><b>EXEC reports “bad parameter”?</b> Then the QDOS header of the file is missing, for
+example after copying from a PC. Run <b>INSTALL_bas</b> once (adjust the drive in line 30) or load
+the game by hand:<br>
+<code>a=RESPR(28672):LBYTES win1_hum_bin,a:CALL a+20</code></div>
+<h2 id="k34">3.4 QPC2</h2>
+<p>Attach <b>WIN-Image/thehum.win</b> as WIN1 and set at least 384 KB of RAM. The image starts
+through the BOOT file it contains. This combination has not been tested; we expect it to work.
+Reports are welcome.</p>
+<h2 id="k35">3.5 Original hardware</h2>
+<p>The game needs a QL with at least 384 KB of RAM (memory expansion) and mass storage with a
+QL-SD, QXL.WIN or comparable driver that provides <b>win1_</b> (or flp1_, mdv1_). The game has
+not been tested on real hardware, and we cannot guarantee that it works.</p>
+<h2>New versions and keeping your saves</h2>
+<p>Saves and settings live in the game's drive. A new image contains none. When you change versions,
+always work on copies and back up your saves first. With <b>qxltool</b> you move them by hand;
+the manual <b>LIESMICH_README.txt</b> shows the commands. A folder is simply copied.</p>
+</section>
+<section id="k4">
+<h1>4. Controls</h1>
+<table>
+<tr><th class="l">Key</th><th class="l">Effect</th></tr>
+<tr><td>Up / Down</td><td class="l">one step forward or back</td></tr>
+<tr><td>Left / Right</td><td class="l">turn on the spot</td></tr>
+<tr><td>Shift + Left/Right</td><td class="l">step sideways</td></tr>
+<tr><td>Space</td><td class="l">menu: pack, cats, game</td></tr>
+<tr><td>I</td><td class="l">pack</td></tr>
+<tr><td>C</td><td class="l">cat sheet with values and gear</td></tr>
+<tr><td>M</td><td class="l">map</td></tr>
+<tr><td>S</td><td class="l">sneaking on or off</td></tr>
+<tr><td>H</td><td class="l">key help; a second H shows the skills, a third closes it</td></tr>
+<tr><td>ESC</td><td class="l">game menu</td></tr>
+</table>
+<h2>In menus</h2>
+<p>Up and Down choose. Space, Enter or Right take the entry. Left or ESC go back.</p>
+<h2>Joystick and gamepad</h2>
+<p>The game supports joysticks: CTL1 behaves like the cursor keys, Space is the fire button. CTL2
+steers through F1 to F5 (F1 left, F2 down, F3 right, F4 up, F5 fire). On the MiSTer the core reports the
+first gamepad as F1 to F5 and the second as cursor keys; both are supported. The controls were
+tested with the keyboard and with the F keys that the emulator maps. A real joystick or
+gamepad has not been tried yet.</p>
+<div class="tip"><b>Advice:</b> While the map is open you do not walk. An arrow key closes it again.</div>
+<figure><img src="img/en/help1.png" alt="Help page with the keys"><figcaption>The <kbd>H</kbd> key shows the keys in the game; a second <kbd>H</kbd> shows the skills.</figcaption></figure>
+<h2>Your first steps</h2>
+<ul>
+<li><b>Movement:</b> Up and Down take one step, Left and Right turn on the spot. The picture changes only when you take a step or turn.</li>
+<li><b>Map:</b> Press <kbd>M</kbd> to see where you have been. Check it often so you do not get lost.</li>
+<li><b>Cat panel:</b> On the right you see the hit points and condition of all four cats. <kbd>C</kbd> shows all the values.</li>
+<li><b>Messages:</b> Read them. The scout warns of traps, and finds and wounds are reported there. A key press continues.</li>
+<li><b>Wounds:</b> A bleeding cat keeps losing hit points. Treat it soon with moss, best with the healer's Moss Pack (chapter 8).</li>
+<li><b>Saving:</b> <kbd>ESC</kbd> and “Save” store your progress. Save frequently, preferably using multiple save slots.</li>
+</ul>
+
+</section>
+<section id="k5">
+<h1>5. The screen</h1>
+<figure><img src="img/en/game.png" alt="Game screen"><figcaption>The view window on the left, the cat panel on the right, the message lines below.</figcaption></figure>
+<h2>The view window</h2>
+<p>You see the corridor ahead for a few cells. Doors, levers and other features show only when
+you are close enough.</p>
+<h2>The cat panel</h2>
+<p>For each cat the panel shows name, role, hit points and state. If a cat has more than one
+state, a “+” follows the most important one (for example “Gash+”). The <b>C</b> key then lists
+them all. A fallen cat shows only “Fallen”. If the maximum hit points are lowered, it says
+“Worn” instead of “Unhurt”.</p>
+<figure><img src="img/en/sheet.png" alt="Cat sheet with values"><figcaption><kbd>C</kbd> key: values, moss and what is missing for the next rank.</figcaption></figure>
+<h2>The messages</h2>
+<p>Messages appear under the picture: Scratch-Marks, finds, the scout's warnings and the result of
+fights. A key moves on.</p>
+<h2>The map</h2>
+<p>The <b>M</b> key shows what the party has seen. You never see enemies there, and places you
+have not been to stay empty. The yellow arrow is the party.</p>
+<figure><img src="img/en/map.png" alt="The map"><figcaption>The map shows only what the party has seen.</figcaption></figure>
+</section>
+<section id="k6">
+<h1>6. The four cats</h1>
+<div class="elder">“Four went down, and no two are alike. Remember that before you push open the
+first door.” – an Elder of the Emberfen Clan</div>
+<p>You lead four young cats of the Emberfen Clan through eight levels below the moor.
+Each has a fixed role that never changes. The role decides what the cat can do in a fight
+and what you need it for on the way. The names are only suggestions: before the start you can
+name every cat yourself.</p>
+<h2>The values at a glance</h2>
+<table>
+<tr><th>Cat and role</th><th>HP</th><th>Attack</th><th>Defence</th><th>Speed</th><th>Scent</th></tr>
+<tr><td>Ashclaw, Fighter</td><td>20</td><td>6</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td>Mossfern, Healer</td><td>12</td><td>2</td><td>2</td><td>3</td><td>2</td></tr>
+<tr><td>Quickwhisker, Scout</td><td>9</td><td>3</td><td>1</td><td>6</td><td>5</td></tr>
+<tr><td>Sedgepelt, Hunter</td><td>14</td><td>4</td><td>2</td><td>4</td><td>3</td></tr>
+</table>
+<p><b>HP</b> are hit points. <b>Attack</b> and <b>Defence</b> decide how hard a blow lands.
+<b>Speed</b> says who acts first in a round. <b>Scent</b> counts outside fights: it decides how
+well a cat finds traps, hidden things and prey.</p>
+<h2>Ashclaw, the Fighter</h2>
+<p>Ashclaw takes the most and hits the hardest. She stands in front, and enemies prefer to attack
+her. In return she is slow and rarely finds anything.</p>
+<p>When Ashclaw <b>defends</b>, she draws every attack and so protects the other three
+(<b>group protection</b>). No other cat can do that. A cat that defends takes half damage. It still loses hit points, but the hit leaves no new bleeding wound and no poison.</p>
+<h2>Mossfern, the Healer</h2>
+<p>Mossfern hardly fights, but she is the most important cat in the party. She carries up to nine
+moss, the others only three. Her skills:</p>
+<ul>
+<li><b>Moss Pack:</b> stops bleeding at once and heals a little (+3 HP). Costs one moss. The game
+chooses the moss itself (see chapter 8).</li>
+<li><b>Press and Hold:</b> costs nothing and lowers the bleeding by one level until the fight is over
+(fights only).</li>
+<li><b>Herb Chew:</b> cures poison. Costs one herb.</li>
+<li><b>Starfolk Charm:</b> the whole party takes only half damage for three rounds.</li>
+<li><b>Starfolk Call:</b> raises a fallen cat. Costs two moss.</li>
+<li><b>Gather:</b> looks for moss and herbs at a gathering spot. If not everything fits in the supply, the rest stays and can be fetched later.</li>
+</ul>
+<div class="tip"><b>Advice:</b> Never send Mossfern into a fight without moss. The plain Apply Moss of
+the other cats helps only against scratches and costs a whole turn.</div>
+<h2>Quickwhisker, the Scout</h2>
+<p>Quickwhisker is the fastest cat, but also the most fragile. While walking she warns of traps up to
+two steps away and reports enemies up to two cells ahead. From the rank <b>Fenwalker</b> she can use
+<b>Find the Gap</b> once in a fight: the enemy's defence drops by 2 for four rounds. If an enemy has
+no defence at all, there is no gap, and Quickwhisker keeps her turn.</p>
+<h2>Sedgepelt, the Hunter</h2>
+<p>Sedgepelt hits well and takes more than the scout. Outside fights she <b>tracks</b> prey.
+Afterwards the prey is shy for a while. From the rank <b>Pounce</b> she knows the <b>Pounce</b>: it
+works <b>once per fight</b>, hits 95 % of the time and deals one and a half times her attack minus half
+the enemy's defence, sometimes a quarter more. Even a miss uses it up. It works only from the front
+row.</p>
+<div class="tip"><b>Advice:</b> Use it at the start against the strongest enemy. Against some
+enemies it is risky: whoever copies the blow gives it back at full strength.</div>
+<h2>Front and back</h2>
+<p>In a fight two cats stand in front and two behind: Ashclaw and Sedgepelt in front, Mossfern and
+Quickwhisker behind. Enemies mostly aim at the front row and only rarely at the back. In return
+cats in the back row hit only half as hard, and the Pounce works only from the front. So the
+cats who should not fight anyway stand behind.</p>
+<h2>Ranks</h2>
+<p>Experience brings new ranks. Each rank advancement gives the cat <b>+3 hit points</b> and
+<b>+1 attack</b>. There is <b>no full heal</b>: existing wounds, poisoning and lowered maximum hit
+points stay, and a rank advancement does not raise a fallen cat. There are six ranks:</p>
+<p style="text-align:center"><b>Kit · Pounce · Fenwalker · Emberguard · Deepwalker · Heartwalker</b></p>
+<p>The sheet (key <kbd>C</kbd>) shows how much experience is missing for the next rank.</p>
+</section>
+<section id="k7">
+<h1>7. Combat</h1>
+<p>Whoever runs into an enemy group, or is caught by one, fights. The fight runs in rounds. In its
+turn each cat chooses:</p>
+<ul>
+<li><b>Attack:</b> a blow at the foremost enemy.</li>
+<li><b>Defend:</b> half damage and three points more defence until the next turn. A cat that
+defends still loses hit points, but the hit leaves no new bleeding wound and no poison.</li>
+<li><b>Skill:</b> the special ability of the role (see chapter 6).</li>
+<li><b>Item:</b> use something from the pack. This costs the turn.</li>
+<li><b>Flee:</b> an attempt to escape the fight. Against some strong enemies there is no
+fleeing.</li>
+</ul>
+<figure><img src="img/en/fight.png" alt="Combat view with the enemy box"><figcaption>The enemy box at the top right: name, number, hit points, picture, attack, defence and special ability. The combat menu is on the left.</figcaption></figure>
+<h2>The enemy box</h2>
+<p>At the top right of the view window a box shows the enemy: name and number, the hit points of
+each enemy (the colour shows how badly it is hurt), its picture, attack and defence, and what it
+can do. After the fight it disappears again. With more than four enemies the second row of hit
+points is shown below.</p>
+<h2>Mixed groups</h2>
+<p>Some groups have a leader of another kind, for example two rats and a giant spider. The box
+then shows the number and a “+” (“2 Rats +1”). First you see the rat, later the spider.</p>
+<h2>Defending and group protection</h2>
+<p>Every cat can defend. Only the Fighter draws all attacks and protects the other three.</p>
+<h2>The wide swing</h2>
+<p>Strong enemies sometimes swing wide. You can tell by a “!” after their hit points. Their next blow
+is certain and twice as hard. That is the moment for defending, the Fighter's protection or
+healing.</p>
+<h2>Pounce and Find the Gap</h2>
+<p>The Hunter's <b>Pounce</b> works once per fight, almost always hits and hits hard (even a miss
+uses it up), and only from the front row. The Scout's <b>Find the Gap</b> lowers an enemy's defence
+by 2 for four rounds, once per fight. Against enemies without defence there is no gap. The Scout
+then keeps her turn.</p>
+<h2>After the fight</h2>
+<p>Won fights bring experience. A scratch keeps bleeding for a short while after the fight. A fallen
+cat stays down. How it gets up again is in the next chapter.</p>
+</section>
+<section id="k8">
+<h1>8. Wounds and healing</h1>
+<h2>Wounds</h2>
+<p>Claws, bites and thorns leave <b>bleeding wounds</b>. Every four steps and in every combat
+round the cat loses hit points until someone treats it. While a cat bleeds or is poisoned, it
+does not recover while walking.</p>
+<table>
+<tr><th class="l">State</th><th>Loss</th><th class="l">What helps</th></tr>
+<tr><td>Scratch</td><td>1 HP</td><td class="l">Apply Moss (any cat), Moss Pack, Cobweb Wrap; stops by itself after eight steps without a fight</td></tr>
+<tr><td>Gash</td><td>2 HP</td><td class="l">The healer's Moss Pack, Cobweb Wrap</td></tr>
+<tr><td>Deep Wound</td><td>3 HP</td><td class="l">Moss Pack with Fen or Glowcap Moss (Dry Moss is not enough); lowers the maximum hit points until treated</td></tr>
+<tr><td>Poison</td><td>1 HP</td><td class="l">Herb Chew (healer), Moss Pack with Glowcap Moss; Thistle Charm protects</td></tr>
+<tr><td>Fear</td><td>–</td><td class="l">Poppy Seed; ends with the fight. A frightened cat has a 50 % chance of losing its turn; guarding does not prevent fear.</td></tr>
+</table>
+<p>A bleeding cat warns when it is about to fall. There are also places that heal everything
+(resting places, see chapter 10).</p>
+<h2>Moss</h2>
+<p><b>Fen Moss</b> stops any bleeding, deep wounds too. <b>Dry Moss</b> is weaker: it helps against
+scratches and gashes, not deep wounds. <b>Glowcap Moss</b> is the strongest: it stops any bleeding
+and also cures poison.</p>
+<p>There are two ways to use moss:</p>
+<ul>
+<li><b>Apply Moss:</b> any cat can do this, but only against scratches. It costs a whole turn.</li>
+<li><b>Moss Pack:</b> only the healer can do this. It also helps with gashes, deep wounds and (with
+Glowcap Moss) poison, and gives 3 hit points. The game chooses the moss itself: if the cat is poisoned and the party has Glowcap Moss, it takes that first, because only Glowcap Moss cures poison. Otherwise it takes the weakest moss that still helps: Dry Moss first, then Fen Moss, then Glowcap Moss; for a deep wound only Fen or Glowcap Moss.</li>
+</ul>
+<h2>The Cobweb Wrap</h2>
+<p>It suppresses the bleeding but <b>heals no wound</b>: while the wrap holds (in a fight and for ten steps afterwards, counted down while walking), the cat loses no hit points to the bleeding. The wound itself stays, and the cat does not recover while walking either. After that the cat keeps bleeding unless it was treated otherwise. It does not
+cure poison. For a fallen or non-bleeding cat the game refuses the use without using up the
+wrap.</p>
+<h2>Hit points back</h2>
+<table>
+<tr><th class="l">Source</th><th>HP</th><th class="l">Note</th></tr>
+<tr><td>Walking</td><td>+1</td><td class="l">every 10 steps, every standing cat that neither bleeds nor is poisoned</td></tr>
+<tr><td>Marigold Leaf</td><td>+5</td><td class="l">item</td></tr>
+<tr><td>Fresh Prey</td><td>+4</td><td class="l">item</td></tr>
+<tr><td>Stale Prey</td><td>+2</td><td class="l">poisons one time in four</td></tr>
+<tr><td>Moss Pack</td><td>+3</td><td class="l">healer; also stops the bleeding</td></tr>
+<tr><td>Rank advancement</td><td>+3</td><td class="l">only that cat, no full heal</td></tr>
+<tr><td>Resting place</td><td>all</td><td class="l">limited, the game asks first</td></tr>
+</table>
+<h2>Fallen cats</h2>
+<p>When a cat falls (0 hit points), it stays down, even after a victory. It <b>never gets up by
+itself</b>, neither by walking nor by waiting, nor through a rank advancement. There are four ways back:</p>
+<ul>
+<li>The healer's <b>Starfolk Call</b> (two moss, outside fights) raises it with a quarter of its hit
+points.</li>
+<li><b>The healer's special rule:</b> if the healer herself has fallen, the Starfolk wake her after a
+<b>won fight</b> with one hit point. Then she can use the Starfolk Call.</li>
+<li>The <b>Starfolk Feather</b>, once per level, revives the wearer at once.</li>
+<li>A <b>resting place</b> raises it with full hit points.</li>
+</ul>
+<div class="tip"><b>Advice:</b> Whoever saves moss before a guardian will need it more later. Ask
+yourself whether you would rather use it now or after the fight.</div>
+</section>
+<section id="k9">
+<h1>9. Pack and items</h1>
+<p>The pack (key <b>I</b>) holds twelve kinds of items, up to 99 of each. Every cat carries its own
+moss: the healer up to nine, the others up to three.</p>
+<figure><img src="img/en/pack.png" alt="The pack"><figcaption>Key <kbd>I</kbd>: the pack (empty at the start) and the cats' moss.</figcaption></figure>
+<h2>Healing and care</h2>
+<ul>
+<li><b>Fen Moss, Dry Moss, Glowcap Moss:</b> stop bleeding (see chapter 8).</li>
+<li><b>Herb:</b> cures poison.</li>
+<li><b>Marigold Leaf:</b> heals five hit points.</li>
+<li><b>Cobweb Wrap:</b> suppresses bleeding, in a fight and for ten steps.</li>
+<li><b>Poppy Seed:</b> removes fear.</li>
+<li><b>Fresh and Stale Prey:</b> fresh strengthens, stale only a little and sometimes makes ill.</li>
+</ul>
+<p>If a cat does not need a remedy, the message says “does not need it”. The item stays, and no time
+passes.</p>
+<h2>Gear</h2>
+<p>Each cat wears one piece. It works only when put on: Space, cat, Wear. In a fight this goes
+through “Item” and costs the turn. Changing is possible at any time. If the pack is full, the swap
+works only if the new piece frees the place of the old one.</p>
+<ul>
+<li><b>Bramble Collar:</b> +1 defence, best in front.</li>
+<li><b>Thistle Charm:</b> protects against poison.</li>
+<li><b>Starfolk Feather:</b> revives the wearer at once, once per level.</li>
+<li><b>Lantern Shard:</b> shows traps three steps away and makes hidden things visible.</li>
+</ul>
+<h2>Echo Pebble</h2>
+<p>A thrown Echo Pebble lures enemies away from you. Hunting groups up to six cells away stop
+hunting and stand still. This does not work on guardians, fliers and swimmers. You have only a few
+of them.</p>
+<h2>Key pieces</h2>
+<p>Keys, valve wheels, levers, totems and stones are what you need to open ways. They always find
+room: if the pack is full, the game drops another item and tells you.</p>
+<p>If you see something on the floor, take it. If not everything fits in the pack, the rest stays
+where it is and can be fetched later.</p>
+</section>
+<section id="k10">
+<h1>10. Exploring</h1>
+<h2>Scratch-Marks</h2>
+<p>On the walls the lost Deepwardens left marks. They tell what happened below. It is worth finding
+and reading every one.</p>
+<h2>Traps and enemies</h2>
+<p>The scout warns of traps up to two steps away, in all directions, but not through walls and
+closed doors. The warning names the direction (“ahead”, “left”, “right”, “behind us”). With the Lantern
+Shard the party sees traps three steps away. The scout reports enemies up to two cells ahead.</p>
+<h2>Sneaking</h2>
+<p>The <b>S</b> key switches sneaking on or off. You move more slowly, but quietly. The Pale Ones
+stay calm then, and you can pass them in peace. All other enemies move twice as often while you
+sneak, so you meet them more easily.</p>
+<h2>Water</h2>
+<p>In water you make slow progress. Enemies get an extra move for every step you take in water. The
+game tells you when you step from dry ground into water.</p>
+<h2>Traps</h2>
+<p>When a trap goes off, the game names the cause and the loss. If the scout has warned you, a
+detour is worth it.</p>
+<h2>Gathering spots and hidden things</h2>
+<p>The healer notices <b>gathering spots</b> for moss and herbs when she stands on one; the map then
+shows the spot as a green dot. Gathering works only outside fights, exactly on the cell, and what
+does not fit stays where it is: if the supply is full, the healer can fetch the rest later, as soon as there is room again. Some walls hide <b>secret chambers</b>; the Lantern Shard helps
+to find them. If not everything fits in the pack, the rest stays in the chamber.</p>
+<h2>Tracking prey</h2>
+<p>Outside fights the hunter can track prey. Afterwards the prey is shy for a while, about thirty
+steps.</p>
+<h2>Resting places</h2>
+<p>A resting place heals all cats and raises the fallen. But each place helps only three times, and
+the game asks first whether you want to rest. How often you rested in total affects the points at
+the end (chapter 12). This is not meant to keep you from resting when you need it.</p>
+<h2>Guardians and puzzles</h2>
+<p>Not every level has a guardian of its own, but many ways are blocked: some open only with a key
+piece, others with valve wheels or levers. If you are stuck, a second look at the map often helps.</p>
+<p>Every new game places enemies, items and traps in other spots: there are fixed alternatives
+from which the game chooses. The floor plans of the levels stay the same.</p>
+<h2>Help</h2>
+<p>The file <b>HILFEN_REMEDIES.txt</b> sums up what helps against wounds, poison and dangers,
+with a map legend.</p>
+</section>
+<section id="k11">
+<h1>11. Saving and loading</h1>
+<p>The game menu (ESC) offers <b>Save</b> with three slots. The game also saves by itself,
+alternately into “Auto 1” and “Auto 2”. That way the second-to-last state is always a fallback.</p>
+<figure><img src="img/en/menu.png" alt="The game menu"><figcaption>The <kbd>ESC</kbd> key opens the game menu: save, load, sound, autosave, quit.</figcaption></figure>
+<table>
+<tr><th class="l">Autosave</th><th class="l">When</th></tr>
+<tr><td>Level</td><td class="l">at every change of level (default)</td></tr>
+<tr><td>Fight</td><td class="l">also after every won fight</td></tr>
+<tr><td>100 steps</td><td class="l">also every 100 steps</td></tr>
+<tr><td>Off</td><td class="l">never</td></tr>
+</table>
+<p>The load menu shows the newest autosave at the top. Every line names the level and how much of
+the game is done. Saves (hum_sv0 … hum_sv4) and settings (hum_cfg, for example the language) live
+on the drive the game was started from. Under ESC you also switch the sound on or off.</p>
+<h2>Saves and new versions</h2>
+<p>A new image or package contains no saves. Back up your files before any change, work on copies
+and move the saves by hand (see chapter 3 and the manual <b>LIESMICH_README.txt</b>). Load a save
+only into a version for which this is explicitly stated.</p>
+<div class="tip"><b>Advice:</b> Save by hand into a slot of its own before every hard spot. Then you
+can try again with better-prepared cats.</div>
+</section>
+<section id="k12">
+<h1>12. Results page and points</h1>
+<p>After the ending the game shows your journey. The page lists these parts, as far as they apply,
+and the total:</p>
+<figure><img src="img/en/results.png" alt="Results page"><figcaption>Example of a results page from a test run; the values are not typical.</figcaption></figure>
+<table>
+<tr><th class="l">Part</th><th class="l">For what</th></tr>
+<tr><td>Journey</td><td class="l">progress of the journey in percent, times 10 (depth, exploration, Scratch-Marks and guardians overcome)</td></tr>
+<tr><td>Ending</td><td class="l">the ending reached (500 or 300 points)</td></tr>
+<tr><td>Mercy</td><td class="l">200 points if you spare the Elder Pale instead of fighting it</td></tr>
+<tr><td>Peaceful way</td><td class="l">200 points if the party fought none of the Pale Ones</td></tr>
+<tr><td>Experience</td><td class="l">the experience of all four cats divided by 40 (the average per cat, divided by 10)</td></tr>
+<tr><td>Cats standing</td><td class="l">100 points for every cat still standing</td></tr>
+<tr><td>Rest bonus</td><td class="l">reward for few rests (table below)</td></tr>
+</table>
+<table>
+<tr><th class="l">Rests taken in the whole game</th><th>Bonus</th></tr>
+<tr><td>0</td><td>300</td></tr>
+<tr><td>1</td><td>150</td></tr>
+<tr><td>2</td><td>50</td></tr>
+<tr><td>3 or more</td><td>0</td></tr>
+</table>
+<p>The rest bonus is only a bonus: whoever has to rest, rests. We do not reveal which ways lead to
+which points; the page ends with the hint that the Hum has more than one answer. A key ends the
+page, and the game returns to the title.</p>
+</section>
+<section id="k13">
+<h1>13. The Elders' advice</h1>
+<ol>
+<li>Collect early: every moss you find on the first levels saves a cat later.</li>
+<li>The Fighter is your shield, not your only blow. Use defending before it gets tight.</li>
+<li>Watch for the “!”. Whoever sees the wide swing coming has won a round.</li>
+<li>Never send a cat without moss into the next fight, least of all the healer.</li>
+<li>Read the messages. The scout warns you before you walk in.</li>
+<li>Whoever bleeds loses strength. Treat a wound before you move on.</li>
+<li>Wear the right piece: the collar in front, the charm where poison threatens.</li>
+<li>Resting is limited. Save the places for the hard spots.</li>
+<li>Sneaking costs time, but no hit points.</li>
+<li>You do not have to seek every fight. Sneaking and Echo Pebbles can avoid one.</li>
+</ol>
+<div class="elder">“The Hum does not call to harm. But it asks whether you are ready.” – an Elder</div>
+</section>
+<section id="k14">
+<h1>14. Join in: beta test and feedback</h1>
+<p>This is the first public version of The Hum Beneath. We are looking for people who try the game:
+experienced role-players as well as people who have never played a dungeon crawler.
+<b>You do not have to finish the game.</b> Even impressions from the first half hour help us.</p>
+<ul>
+<li>The feedback sheet <b>FEEDBACK_VORLAGE.txt</b> in the folder Docs lists the questions. Answer
+whichever you like.</li>
+<li>Especially helpful: your system (emulator or device, RAM), whether the start worked with the
+manual, and where you got stuck.</li>
+<li>For errors: level and position, the message and what you did before.</li>
+<li>Contact: as an issue in the game's public GitHub repository (github.com/Jungsis-Corner/thehumbeneath) or via www.jungsi.de.</li>
+</ul>
+<p>Save frequently, preferably using multiple save slots, and back up your saves before you install a new version.</p>
+</section>
+<section id="k15">
+<h1>15. About this game</h1>
+<p><b>THE HUM BENEATH</b> is a dungeon adventure for the Sinclair QL. It is a hobby project for
+the community that still loves this computer.</p>
+<p><b>Idea:</b> Jungsi<br><b>Code:</b> Claude and Jungsi<br><b>Web:</b> www.jungsi.de</p>
+<h2>How the game came about</h2>
+<p>This game was written with the help of an AI, but not simply assembled in a hurry. Jungsi gave
+the idea, the direction and every decision. Claude wrote the code. Then the two tested and refined
+it together over many weeks: levels, fights and messages, mostly in an emulator; an earlier build
+also ran on the MiSTer. Errors that were found were fixed, and the fights were tuned with a
+simulator.</p>
+<p>That does not mean that every conceivable game situation or every piece of hardware has been
+checked. That is exactly what this beta is for. The game was written in assembler for the 68008,
+with a toolset of its own for levels, texts and graphics. The world, the names and the story are
+original creations. The terms “The Hum” and “THE HUM BENEATH” stay English in every language.</p>
+<p style="margin-top:12mm;text-align:center"><i>Follow the Hum.</i></p>
+</section>
+<section id="appendix">
+<h1>Appendix: The levels at a glance</h1>
+<div class="warn"><b>Spoiler warning.</b> This appendix describes the mood and the enemies of the
+levels. It reveals no solutions, but you may prefer to discover a lot yourself. You do not have to
+read it.</div>
+<p>Each level measures 32 × 32 cells.</p>
+<table>
+<tr><th class="l">Level</th><th class="l">Mood and enemies</th></tr>
+<tr><td>1. The Root Cellar</td><td class="l">Dusty and cramped, with a smell of old apples. Rats and giant spiders. Here you learn the game.</td></tr>
+<tr><td>2. The Drain Tunnels</td><td class="l">Wet and echoing. Sewer rats, eels, leeches. Flooded corridors slow you down.</td></tr>
+<tr><td>3. The Old Cistern</td><td class="l">Huge stone halls with long echoes. Bats, cave crickets, water snakes. Noise wakes enemies.</td></tr>
+<tr><td>4. The Rail Tunnel</td><td class="l">Rusted rails, collapsed ceilings. Foxes, crows, rust beetles.</td></tr>
+<tr><td>5. The Glowcap Caverns</td><td class="l">Green and blue light, spores in the air. Adders, spore moths, cave toads.</td></tr>
+<tr><td>6. The Bone Halls</td><td class="l">Silent catacombs. Bone rats, shade cats, wraith owls. The most Scratch-Marks are here.</td></tr>
+<tr><td>7. The Silent Warren</td><td class="l">No light, no wind, no sound. Sneaking is part of the game here.</td></tr>
+<tr><td>8. The Heart Hollow</td><td class="l">The Hum is physical. The goal of the journey.</td></tr>
+</table>
+<h2>The endings</h2>
+<p>There are three endings. Which one you reach depends on how you play: whether you fight, spare
+or decide deliberately. We reveal no more.</p>
+<div class="elder">“How you go down decides how you come back.” – an Elder</div>
+</section>
+</div>
+</body>
+</html>

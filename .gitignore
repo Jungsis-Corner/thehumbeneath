@@ -1,0 +1,16 @@
+# generated / local
+build/
+emu/
+__pycache__/
+src/*.inc
+*:Zone.Identifier
+dist/
+
+# local drafts and builds, never commit
+ENDINGS_DRAFT.md
+TEXTS_DRAFT.md
+review.txt
+thehum.win
+*.win
+hum_cfg
+hum_sv*

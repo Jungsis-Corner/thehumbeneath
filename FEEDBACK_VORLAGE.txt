@@ -1,0 +1,71 @@
+THE HUM BENEATH v1.12-beta2 - Rueckmeldung / Feedback
+=====================================================
+(English version below)
+
+Danke fuers Testen! Bitte ausfuellen, soweit ihr moegt, und an die Stelle
+schicken, von der ihr das Paket habt (www.jungsi.de), oder als Issue
+im GitHub-Repository des Spiels
+(github.com/Jungsis-Corner/thehumbeneath). Es gibt keine falschen
+Antworten; eure ersten Eindruecke sind uns am wichtigsten.
+
+1. System
+   Geraet / Emulator (MiSTer, QPC2, Q-emuLator, sQLux, echter QL ...):
+   RAM:                          Sprache im Spiel (Deutsch/Englisch):
+   QL-Erfahrung (keine/etwas/viel):   Rollenspiel-Erfahrung (keine/etwas/viel):
+
+2. Start
+   Liess sich das Spiel mit der Anleitung starten?   ja / mit Muehe / nein
+   Was war unklar?
+
+3. Spielverlauf
+   Wie lange habt ihr gespielt?        Hoechste Ebene erreicht:
+   Spiel beendet? Welches Ende?        Wie oft haben alle Katzen verloren?
+   Habt ihr neu geladen? Wann und warum?
+
+4. Eindruck (frei, in Stichworten)
+   Steuerung und Menues:
+   Verstaendlichkeit (Kampf, Heilen, Speichern, Karte):
+   Schwierigkeit - wo war es zu leicht, zu schwer, gerecht?
+   Texte, Bilder, Klang:
+   Was hat euch gefallen? Was hat gestoert?
+
+5. Fehler
+   Was ist passiert?                    Wo (Ebene, Feld, Situation)?
+   Was habt ihr davor getan? Laesst es sich wiederholen?
+   Wenn moeglich: Version (Hilfeseite, Taste H) und ein Spielstand kurz davor.
+
+----------------------------------------------------------------------
+
+THE HUM BENEATH v1.12-beta2 - Feedback
+======================================
+
+Thank you for testing! Please fill in what you like and send it to where
+you got the package from (www.jungsi.de), or as an issue in the game's
+GitHub repository (github.com/Jungsis-Corner/thehumbeneath). There are no
+wrong answers; your first impressions matter most to us.
+
+1. System
+   Device / emulator (MiSTer, QPC2, Q-emuLator, sQLux, real QL ...):
+   RAM:                          Language in the game (German/English):
+   QL experience (none/some/a lot):   Role-playing experience (none/some/a lot):
+
+2. Start
+   Could you start the game with the instructions?   yes / with effort / no
+   What was unclear?
+
+3. Playing
+   How long did you play?              Deepest level reached:
+   Finished the game? Which ending?    How often did all cats fall?
+   Did you reload? When and why?
+
+4. Impressions (free, keywords are fine)
+   Controls and menus:
+   Understandability (fighting, healing, saving, map):
+   Difficulty - where was it too easy, too hard, fair?
+   Texts, pictures, sound:
+   What did you like? What bothered you?
+
+5. Errors
+   What happened?                      Where (level, cell, situation)?
+   What did you do before? Can it be repeated?
+   If possible: the version (help page, key H) and a save shortly before.

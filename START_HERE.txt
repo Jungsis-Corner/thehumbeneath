@@ -1,0 +1,78 @@
+THE HUM BENEATH v1.12-beta2 - START HERE / HIER STARTEN
+=======================================================
+Deutsch zuerst, English below.
+
+DEUTSCH
+-------
+The Hum Beneath ist ein Dungeon-Abenteuer fuer den Sinclair QL: vier junge
+Katzen, acht Ebenen, rundenbasiert, Ich-Perspektive. Dies ist die erste
+oeffentliche Betaversion - es kann Fehler geben, bitte oft speichern.
+Erfahrung mit Dungeon-Crawlern ist nicht noetig.
+
+1. Was brauchst du?
+   Einen Sinclair QL, Emulator oder FPGA-Nachbau mit mindestens 384 KB RAM
+   (am MiSTer 640 KB).
+
+2. Welcher Ordner passt zu dir?
+   Q-emuLator (Windows)  -> Ordner "Q-emuLator" als WIN1 einbinden
+   MiSTer, QPC2          -> WIN-Image/thehum.win
+   sQLux                 -> WIN-Image/thehum.win oder Ordner "Q-emuLator"
+   Originalhardware      -> je nach Massenspeicher (nicht getestet)
+
+3. Starten
+   Q-emuLator: Ordner "Q-emuLator" als WIN1 einbinden, mindestens 384 KB RAM,
+   den emulierten QL neu starten, F1 oder F2 druecken. Das Spiel startet
+   von selbst. Falls nicht:  LRUN win1_LOADER_bas
+   MiSTer: braucht ein OS-ROM mit QL-SD-Treiber, 640 KB RAM; Schritte im
+   Handbuch (Kapitel 3.2) oder in Docs/LIESMICH_README.txt.
+   sQLux: Verzeichnis oder Image einbinden, EXEC_W thehum (siehe Handbuch).
+
+4. Weiterlesen (Ordner Docs)
+   Handbuch_DE.pdf / handbuch_de.html   ausfuehrliches Handbuch
+   LIESMICH_README.txt                  Anleitung als Textdatei
+   HILFEN_REMEDIES.txt                  was hilft wogegen
+   FEEDBACK_VORLAGE.txt                 Rueckmeldebogen
+
+5. Rueckmeldung
+   Wir freuen uns ueber jede Rueckmeldung, auch nach kurzer Spielzeit
+   (www.jungsi.de) oder als Issue im GitHub-Repository
+   (github.com/Jungsis-Corner/thehumbeneath). Sichert eure Spielstaende,
+   bevor ihr eine neue Version einspielt.
+
+ENGLISH
+-------
+The Hum Beneath is a dungeon adventure for the Sinclair QL: four young cats,
+eight levels, turn-based, first person. This is the first public beta - there
+may be errors, please save often. You do not need any dungeon-crawler
+experience.
+
+1. What you need
+   A Sinclair QL, emulator or FPGA clone with at least 384 KB of RAM
+   (640 KB on the MiSTer).
+
+2. Which folder is yours?
+   Q-emuLator (Windows)  -> attach the folder "Q-emuLator" as WIN1
+   MiSTer, QPC2          -> WIN-Image/thehum.win
+   sQLux                 -> WIN-Image/thehum.win or the folder "Q-emuLator"
+   Original hardware     -> depends on your mass storage (untested)
+
+3. Starting
+   Q-emuLator: attach the folder "Q-emuLator" as WIN1, at least 384 KB of RAM,
+   restart the emulated QL, press F1 or F2. The game starts by itself.
+   If it does not:  LRUN win1_LOADER_bas
+   MiSTer: needs an OS ROM with the QL-SD driver, 640 KB of RAM; the steps are
+   in the handbook (chapter 3.2) and in Docs/LIESMICH_README.txt.
+   sQLux: attach the directory or the image, EXEC_W thehum (see the handbook).
+
+4. Read on (folder Docs)
+   Handbook_EN.pdf / handbook_en.html   the full handbook
+   LIESMICH_README.txt                  the manual as a text file
+   HILFEN_REMEDIES.txt                  what helps against what
+   FEEDBACK_VORLAGE.txt                 feedback sheet
+
+5. Feedback
+   We welcome any feedback, even after a short time of play (www.jungsi.de, or as an issue in
+   the GitHub repository github.com/Jungsis-Corner/thehumbeneath).
+   Back up your saves before you install a new version.
+
+Idee / Idea: Jungsi - Code: Claude und Jungsi - www.jungsi.de

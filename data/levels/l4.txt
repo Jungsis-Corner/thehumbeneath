@@ -1,0 +1,109 @@
+# Level 4: The Rail Tunnel (STORY.md)
+# Rusted rails, collapsed ceilings, old lanterns. Foxes in their den, crows
+# at the shaft, rust beetles in side chambers. Falling rubble hits everybody,
+# broken glass at the old station. Vixen Redbrush has claimed the tunnel
+# and waits at the stairs down. Shortcut: the handcar between the stop near
+# the entrance (6,6) and the stop in the lair (30,22, a corner nobody has
+# to cross; until v1.2 it stood in the way at 25,25); the Handcar Lever
+# lies in the west room near the entrance (a rust beetle keeps it), so the
+# ride saves the long way past the fox den (35 instead of 53 steps).
+number  4
+start   3 2 E
+wallset 4
+sprites 4
+entry   ENTRY_4
+map
+################################
+#....#####...........##.......##
+#.<....###...........##.......##
+#....#.######.############.#####
+###......#.....#.....#........##
+###...........................##
+####.#.#####.#############.#####
+####.#######.#############.#####
+####.#######.#########.###.#####
+####.#######.#########.###.#####
+####.#######.#########.###.#####
+####.#####........####.#......##
+####.#####...#.........#......##
+#........#.....#..####.#......##
+#........#........####.#......##
+#..#..#..#############........##
+#........#############.#########
+##.###################.#########
+##......#.....#........#########
+##.....................#########
+##.#########.#########.#########
+##.#########.#########.........#
+##.#########.############......#
+##.#########.############......#
+##.#########.############......#
+##.#########.###.#######.......#
+##.#########.........###.###.###
+#..........#.........###.#.....#
+#..........#.............#.....#
+#..........#.........#####...>.#
+#..........#.........#####.....#
+################################
+
+event 2 2 stairs 3 29 29
+# the main tunnel
+event 7 4 message RAILS
+event 15 5 rubble 1 RUBBLE or 20 5 or 11 4
+event 21 5 mark MARK_4_1
+event 28 5 message TRACK_END
+# handcar stops (both ways)
+event 6 6 handcar 30 22
+event 30 22 handcar 6 6
+# the old station
+event 13 3 message LANTERN
+event 11 1 trap 2 GLASS or 15 2 or 13 4
+event 19 2 trap 2 GLASS or 16 1 or 14 2
+event 20 1 item MARIGOLD_LEAF 1 or 16 2 or 18 1
+# the shaft
+event 26 3 message SHAFT
+event 29 1 item GLOWCAP_MOSS 1 or 25 1 or 27 2
+# beetle chamber west
+event 1 16 item FRESH_PREY 1 or 5 16 or 4 14
+event 8 13 gather FEN_MOSS 2
+# fox den: the Handcar Lever
+event 12 7 message FOX_DEN
+event 1 13 item HANDCAR_LEVER 1
+event 10 11 item STARFOLK_FEATHER 1 or 12 14 or 12 8
+# the long gallery and the second tunnel
+event 22 16 rubble 2 RUBBLE or 22 20 or 24 14
+event 5 19 rubble 1 RUBBLE or 9 19 or 2 18
+event 1 30 item ECHO_PEBBLE 1 or 5 30 or 2 27
+event 19 30 gather HERB 2
+event 29 15 item COBWEB_WRAP 1 or 25 15 or 26 13
+# Vixen's lair
+event 24 21 message FOX_DEN
+event 29 30 mark MARK_4_2
+event 29 29 stairs 5 2 2
+# the warning next to the Vixen (v1.5, at the end: older saves stay valid)
+event 28 25 message VIXEN_WAITS
+# moss in the den, on both ways to the Vixen (walking, handcar) (v1.5)
+event 25 24 message DEN_MOSS
+event 25 24 gather FEN_MOSS 2
+# atmosphere (v1.11; at the end: the event flags of older saves stay right)
+event 18 12 message A4_1
+event 23 1 message A4_2
+event 22 15 message A4_3
+
+# enemies
+group 26 1 CROW 2 flutter or 25 4 or 23 2
+group 28 2 CROW 1 flutter or 26 4 or 24 1
+group 5 14 RUST_BEETLE 1 guard or 1 15 or 2 13
+group 27 13 RUST_BEETLE 2 guard or 25 11 or 29 11
+group 14 11 FOX 2 hunt or 12 9 or 12 13
+group 17 19 FOX 1 hunt or 22 19 or 20 18
+group 15 28 RUST_BEETLE 1 guard or 18 29 or 13 26
+group 28 26 VIXEN_REDBRUSH 1 guard
+
+# v1.12: more traps (BAL-05b), always last in the table
+event 9 5 boards 2 BOARDS or 12 5 or 10 5
+event 27 21 trap 2 GLASS or 22 13 or 12 11
+
+# v1.12 (BAL-29), more healing: always last in the table
+event 16 13 item MARIGOLD_LEAF 1 or 14 14 or 17 12
+event 17 27 item FRESH_PREY 1 or 13 29 or 20 26

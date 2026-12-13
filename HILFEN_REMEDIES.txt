@@ -1,0 +1,332 @@
+THE HUM BENEATH - Was hilft wobei?
+===================================
+(English version below)
+
+Eine Kurzuebersicht fuer unterwegs: welche Plage was kostet und was
+dagegen hilft. "Wundtick" heisst: alle 4 Schritte und jede Kampfrunde.
+Solange eine Katze blutet oder vergiftet ist, heilt sie beim Gehen nicht.
+
+WUNDEN UND ZUSTAENDE
+--------------------
+Kratzer (leichte Blutung)            -1 LP je Wundtick
+  - Moos auflegen       jede Katze (Faehigkeit), jedes Moos
+  - Moosverband         Heilerin, +3 LP
+  - von selbst          nach 2 Wundticks (8 Schritte ohne Kampf)
+                        hoert er auf; ein neuer Kampf beginnt
+                        die Zaehlung von vorn
+  - leuchtender Teich   (Level 5) heilt alles
+  - Spinnwebverband     haelt die Blutung 10 Schritte an
+  - Fest andruecken     Heilerin, nur im Kampf: eine Stufe weniger
+
+Riss (mittlere Blutung)              -2 LP je Wundtick
+  - Moosverband         Heilerin, jedes Moos, +3 LP
+  - leuchtender Teich
+  - Spinnwebverband     haelt sie 10 Schritte an
+  - Fest andruecken     im Kampf wird ein Kratzer daraus
+  - NICHT: Moos auflegen (zu schwach), Sieg im Kampf
+
+Tiefe Wunde (schwere Blutung)        -3 LP je Wundtick, die hoechsten
+                                     LP sinken (bis auf die Haelfte)
+  - Moosverband         Heilerin, nur Moor- oder Gluehkappenmoos
+                        (Trockenmoos ist zu schwach); gibt die hoechsten
+                        LP zurueck
+  - leuchtender Teich
+  - Spinnwebverband     haelt sie 10 Schritte an
+
+Gift                                 -1 LP je Wundtick
+  - Kraeuter kauen      Heilerin, kostet 1 Kraut
+  - Moosverband         Heilerin, nur mit Gluehkappenmoos
+  - leuchtender Teich
+  - vorbeugen:          Distelamulett tragen
+  - kommt von:          Kanalratten, Kreuzottern, Sporen, Alter Beute
+
+Angst                                50 % Chance je Zug, ihn zu verlieren
+  - Mohnsamen           (Gegenstand)
+  - endet mit dem Kampf
+  - kommt von:          Geistereulen (Treffer, und ihr Schrei
+                        kann die ganze Gruppe treffen)
+
+Gefallen (0 LP)                      bleibt liegen, auch nach einem Sieg
+  - Sternenruf          Heilerin, ausserhalb von Kaempfen, kostet 2 Moos:
+                        steht mit einem Viertel der LP auf
+  - Heilerin gefallen   nach einem gewonnenen Kampf weckt das Sternvolk
+                        sie mit 1 LP - dann kann sie rufen
+  - Sternvolkfeder      getragen: einmal pro Level sofort wieder auf
+                        (mit einem Viertel der LP)
+  - Rastplatz           leuchtender Teich (Level 5) oder Moosgarten
+                        (Level 8): steht mit vollen LP auf (jeder
+                        Rastplatz hilft nur 3 Mal, vorher wird gefragt)
+  - von allein:         nein - eine gefallene Katze steht weder
+                        durch Gehen noch durch Warten auf
+
+LEBENSPUNKTE ZURUECK
+--------------------
+  Ringelblume       +5 LP      Gegenstand, jede Katze
+  Frische Beute     +4 LP      Gegenstand
+  Alte Beute        +2 LP      Gegenstand, 1 zu 4: vergiftet
+  Moosverband       +3 LP      Heilerin, stillt auch Blutung
+  Gehen             +1 LP      alle 10 Schritte, jede Katze
+  Rastplatz         alles      Teich (Level 5), Moosgarten (Level 8),
+                               je 3 Mal
+  Rangaufstieg      +3 LP      nach einem Sieg, nur diese Katze
+  Beute aufspueren  Beute      Jaeger, ausserhalb von Kaempfen, dann
+                               30 Schritte Pause
+
+WENIGER SCHADEN IM KAMPF
+------------------------
+  Deckung           jede Katze: halber Schaden, +3 Abwehr bis zum
+                    naechsten Zug
+  Deckung (Kaempfer) zieht alle Angriffe auf sich, schuetzt die anderen
+  Sternzauber       Heilerin: 3 Runden halber Schaden fuer alle,
+                    einmal pro Kampf
+  Dornenhalsband    getragen: +1 Abwehr
+  hintere Reihe     wird seltener angegriffen
+  Wuchtschlag ("!") naechster Schlag sicher und doppelt -> Deckung,
+                    Schutz durch den Kaempfer oder vorher heilen
+
+GEFAHREN VERMEIDEN
+------------------
+  Fallen            Spaeher warnt 2 Schritte weit, Laternensplitter 3
+                    (alle Richtungen, nicht durch Waende, mit
+                    Richtung: voraus, links, rechts, hinter uns)
+  Gegner            Spaeher meldet Gruppen bis 2 Felder voraus
+  laute Felder      Schleichen (Taste S): leise, aber langsamer
+  Jaeger-Gruppen    Echokiesel werfen (Gegenstand, nicht im Kampf):
+                    jagende Gruppen bis 6 Felder weit hoeren auf zu
+                    jagen und bleiben stehen; aufgeschreckte Blasse
+                    lauschen wieder ruhig. Nicht gegen Waechter,
+                    Flatternde und Schwimmer. Einmal in Level 4,
+                    zweimal in Level 7.
+  Flucht            Fluchtversuch im Kampf (nicht bei Mini-Bossen)
+
+AUSRUESTUNG (ANLEGEN)
+---------------------
+  Jede Katze traegt ein Stueck. Es wirkt nur angelegt: Leertaste, Katze,
+  Anlegen (im Kampf: Gegenstand, kostet den Zug). Wechseln geht jederzeit.
+  Dornenhalsband     +1 Abwehr                    Level 1
+                     am besten vorn: Kaempfer oder Jaeger
+  Distelamulett      kein Gift                    Level 3 und 5
+                     wer vorn steht oder viel getroffen wird
+  Sternvolkfeder     faellt die Katze, steht sie  Level 4
+                     sofort wieder auf (ein Viertel der LP), einmal
+                     pro Level, wird nicht verbraucht
+                     am besten Seggenpelz (vorn, wenig LP, faellt oft);
+                     vor einem Mini-Boss der Heilerin geben (dort keine
+                     Flucht, und ohne sie gibt es keinen Moosverband)
+  Laternensplitter   sieht Fallen 3 Schritte weit Level 6
+                     und zeigt Verborgenes
+                     gut bei der Heilerin oder dem Spaeher: beide
+                     stehen hinten und fallen selten (eine gefallene
+                     Katze sieht nichts)
+
+GEGENSTAENDE (BENUTZEN)
+-----------------------
+  Ringelblume        +5 LP                        Level 1-8
+  Frische Beute      +4 LP                        Level 1-8
+  Alte Beute         +2 LP, 1 zu 4 vergiftet      Level 1, 5
+  Spinnwebverband    Blutung 10 Schritte aus (heilt nicht)  Level 1, 2, 4-8
+  Mohnsamen          nimmt die Angst              Level 6 (2)
+  Kraut              fuer Kraeuter kauen          Level 1, 5-8, und
+                     an Sammelstellen (Level 1-4)
+  Echokiesel         jagende Gruppen halten an    Level 4, 7 (zwei)
+                     (nicht im Kampf)
+  Moos               geht in das Moos der Katzen  auch an Sammelstellen
+  Schluessel, Ventilrad, Draisinenhebel, Totem, Herzstein: siehe
+  "Schluessel und Raetsel" unten
+
+MOOS
+----
+  Moormoos          stillt jede Blutung
+  Trockenmoos       Kratzer und Risse, keine tiefen Wunden
+  Gluehkappenmoos   alles, heilt auch Gift (ab Level 5)
+  Die Heilerin traegt bis 9 Moos, die anderen bis 3. Der Moosverband
+  nimmt das schwaechste Moos, das noch hilft.
+
+SAMMELSTELLEN (MOOS UND KRAEUTER)
+  Steht die Heilerin auf einer Sammelstelle, sagt sie es ("riecht hier
+  Kraeuter", "entdeckt hier Moos"); die Karte zeigt die Stelle dann als
+  gruenen Punkt, bis sie leer ist. Sammeln: Leertaste, die Heilerin,
+  Faehigkeit, Sammeln - nur ausserhalb von Kaempfen, genau auf dem
+  Feld, einmal je Stelle. Kraeuter-Stellen: Level 1 bis 4.
+
+KARTE (TASTE M)
+---------------
+  Die Karte zeigt nur, was die Gruppe gesehen hat, und keine Gegner.
+  weiss             Wand
+  gelbe Flaeche     Kisten (Level 1)
+  rot               Tuer, geschlossen oder verschlossen
+  lila              offene Tuer oder offener Durchgang (Level 6:
+                    die Eingaenge der Grabkammern)
+  gruen             Treppe
+  blau              Wasser, und Felder, auf denen die Gruppe war
+  gelber Punkt      ein Gegenstand liegt dort (betreten = aufheben)
+  tuerkiser Punkt   Ventilfassung (Level 3), weisser Punkt: gedreht
+  lila Punkt        Haltestelle der Draisine (Level 4)
+  gruener Punkt     Sammelstelle, die die Heilerin bemerkt hat
+  weisser Punkt     Rastplatz: Teich (Level 5), Moosgarten (Level 8);
+                    der Punkt verschwindet, wenn er aufgebraucht ist
+  gelber Pfeil      die Gruppe und ihre Blickrichtung
+
+THE HUM BENEATH - What helps with what?
+=======================================
+
+A pocket guide: what each plague costs and what helps against it.
+"Wound tick" means: every 4 steps and every combat round. While a cat
+bleeds or is poisoned it does not heal by walking.
+
+WOUNDS AND CONDITIONS
+---------------------
+Scratch (light bleeding)             -1 HP per wound tick
+  - Apply Moss          any cat (Skill), any moss
+  - Moss Pack           healer, +3 HP
+  - by itself           stops after 2 wound ticks (8 steps
+                        without a fight); a new fight restarts
+                        the count
+  - glowing pool        (level 5) heals everything
+  - Cobweb Wrap         holds the bleeding for 10 steps
+  - Press and Hold      healer, fights only: one level less
+
+Gash (medium bleeding)               -2 HP per wound tick
+  - Moss Pack           healer, any moss, +3 HP
+  - glowing pool
+  - Cobweb Wrap         holds it for 10 steps
+  - Press and Hold      in a fight it becomes a scratch
+  - NOT: Apply Moss (too weak), a won fight
+
+Deep Wound (heavy bleeding)          -3 HP per wound tick, the maximum
+                                     HP drop (down to half)
+  - Moss Pack           healer, fen or glowcap moss only (dry moss is
+                        too weak); gives the maximum HP back
+  - glowing pool
+  - Cobweb Wrap         holds it for 10 steps
+
+Poison                               -1 HP per wound tick
+  - Herb Chew           healer, uses 1 herb
+  - Moss Pack           healer, with glowcap moss only
+  - glowing pool
+  - prevent it:         wear the Thistle Charm
+  - comes from:         sewer rats, adders, spores, stale prey
+
+Fear                                 50 % chance per turn of losing it
+  - Poppy Seed          (item)
+  - ends with the fight
+  - comes from:         wraith owls (hits, and their screech
+                        can frighten the whole party)
+
+Fallen (0 HP)                        stays down, also after a victory
+  - Starfolk Call       healer, outside fights, costs 2 moss: gets up
+                        with a quarter of its HP
+  - healer fallen       after a won fight the Starfolk wake her with
+                        1 HP - then she can call
+  - Starfolk Feather    worn: up again at once, once per level
+                        (with a quarter of its HP)
+  - resting place       glowing pool (level 5) or moss garden (level 8):
+                        gets up with full HP (each resting place helps
+                        only 3 times, the party is asked first)
+
+HIT POINTS BACK
+---------------
+  Marigold Leaf     +5 HP      item, any cat
+  Fresh Prey        +4 HP      item
+  Stale Prey        +2 HP      item, 1 in 4: poisoned
+  Moss Pack         +3 HP      healer, also stops bleeding
+  walking           +1 HP      every 10 steps, every cat
+  resting place     all        pool (level 5), moss garden (level 8),
+                               3 times each
+  new rank          +3 HP      after a victory, only that cat
+  Track Prey        prey       hunter, outside fights, then 30 steps
+                               pause
+
+LESS DAMAGE IN FIGHTS
+---------------------
+  Defend            any cat: half damage, +3 defence until the next
+                    turn
+  Defend (fighter)  draws every attack, shields the others
+  Starfolk Charm    healer: half damage for all for 3 rounds,
+                    once per fight
+  Bramble Collar    worn: +1 defence
+  back row          is attacked less often
+  heavy blow ("!")  next blow hits for sure and twice as hard ->
+                    defend, let the fighter shield, or heal first
+
+AVOIDING DANGER
+---------------
+  traps             the scout warns 2 steps away, the Lantern Shard 3
+                    (every direction, not through walls, with
+                    direction: ahead, left, right, behind us)
+  enemies           the scout tells of groups up to 2 cells ahead
+  noisy cells       sneak (key S): quiet, but slower
+  hunting groups    throw an Echo Pebble (item, not in fights):
+                    hunting groups up to 6 cells away stop hunting and
+                    stay where they are; startled Pale Ones listen
+                    calmly again. No use against guards, flyers and
+                    swimmers. Once in level 4, twice in level 7.
+  flee              try to flee in a fight (not from mini-bosses)
+
+GEAR (WEAR IT)
+--------------
+  Each cat wears one piece. It only works when worn: space, a cat,
+  Equip (in a fight: Item, uses the turn). It can be changed any time.
+  Bramble Collar     +1 defence                   level 1
+                     best in front: fighter or hunter
+  Thistle Charm      no poison                    levels 3 and 5
+                     whoever stands in front or is hit often
+  Starfolk Feather   when the cat falls, it gets  level 4
+                     up at once (a quarter of its HP), once per level,
+                     it is not used up
+                     best on Sedgepelt (front, few HP, falls often);
+                     before a mini-boss give it to the healer (no
+                     fleeing there, and without her no Moss Pack)
+  Lantern Shard      sees traps 3 steps away       level 6
+                     and shows what is hidden
+                     good on the healer or the scout: both stand at
+                     the back and rarely fall (a fallen cat sees
+                     nothing)
+
+ITEMS (USE THEM)
+----------------
+  Marigold Leaf      +5 HP                        levels 1-8
+  Fresh Prey         +4 HP                        levels 1-8
+  Stale Prey         +2 HP, 1 in 4: poisoned      levels 1, 5
+  Cobweb Wrap        holds bleeding 10 steps (heals nothing)  levels 1, 2, 4-8
+  Poppy Seed         takes the fear away          level 6 (2)
+  Herb               for Herb Chew                levels 1, 5-8, and
+                     at gather spots (levels 1-4)
+  Echo Pebble        hunting groups stop          levels 4, 7 (two)
+                     (not in fights)
+  Moss               goes into the cats' moss     also at gather spots
+  Keys, Valve Wheel, Handcar Lever, Totem, Heart Stone: see "Keys and
+  puzzles" below
+
+MOSS
+----
+  Fen Moss          stops any bleeding
+  Dry Moss          scratches and gashes, no deep wounds
+  Glowcap Moss      everything, also cures poison (from level 5)
+  The healer carries up to 9 moss, the others up to 3. The Moss Pack
+  uses the weakest moss that still helps.
+
+GATHER SPOTS (MOSS AND HERBS)
+  When the healer stands on a gather spot she says so ("smells herbs
+  here", "sees moss to gather here"); then the map shows the spot as a
+  green dot until it is empty. To gather: space, the healer, Skill,
+  Gather - outside fights only, on that very cell, once per spot. Herb
+  spots: levels 1 to 4.
+
+MAP (KEY M)
+-----------
+  The map shows only what the party has seen, and no enemies.
+  white             wall
+  yellow area       crates (level 1)
+  red               door, closed or locked
+  magenta           open door or open doorway (level 6: the
+                    entrances of the burial chambers)
+  green             stairs
+  blue              water, and cells the party has been on
+  yellow dot        an item lies there (step on it to take it)
+  cyan dot          valve socket (level 3), white dot: turned
+  magenta dot       handcar stop (level 4)
+  green dot         a gather spot the healer has noticed
+  white dot         resting place: pool (level 5), moss garden (level 8);
+                    the dot is gone when it is used up
+  yellow arrow      the party and where it looks

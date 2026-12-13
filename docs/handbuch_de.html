@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hum Beneath – Handbuch</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm;
+    @bottom-center { content: counter(page); font: 9pt Georgia, serif; color: #555; } }
+  @page :first { @bottom-center { content: ""; } }
+  :root { --ink:#1d1a16; --paper:#f4ecd8; --accent:#7a3b1d; --rule:#b9a57a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#ddd; color:var(--ink);
+    font: 11pt/1.45 Georgia, "Times New Roman", serif; }
+  .page { background:var(--paper); max-width:174mm; margin:8mm auto; padding:16mm 14mm 18mm;
+    box-shadow:0 0 6px #0006; }
+  h1 { font: small-caps 700 22pt Georgia, serif; color:var(--accent); text-align:center;
+    margin:0 0 2mm; letter-spacing:.04em; }
+  .motto { text-align:center; font-style:italic; margin:0 0 7mm; color:#4a4034; }
+  h2 { font: small-caps 700 14pt Georgia, serif; color:var(--accent);
+    border-bottom:1.5px solid var(--rule); padding-bottom:1mm; margin:7mm 0 3mm; break-after:avoid; }
+  h3 { font: 700 11.5pt Georgia, serif; margin:4mm 0 1mm; break-after:avoid; }
+  p { margin:0 0 2.5mm; text-align:justify; hyphens:auto; }
+  a { color:var(--accent); }
+  .elder { border-left:3px solid var(--accent); padding:1mm 0 1mm 4mm; margin:4mm 0;
+    font-style:italic; color:#3b3128; break-inside:avoid; }
+  table { border-collapse:collapse; width:100%; margin:3mm 0; font-size:10pt; break-inside:avoid; }
+  th, td { border:1px solid var(--rule); padding:1mm 2mm; text-align:center; vertical-align:top; }
+  th { background:#e6d9b8; }
+  td:first-child, th:first-child { text-align:left; }
+  figure { margin:3mm 0; break-inside:avoid; text-align:center; }
+  figure img { width:100%; max-width:128mm; height:auto; image-rendering:pixelated;
+    border:1.5px solid var(--rule); background:#000; }
+  figure.cover img { max-width:120mm; }
+  figcaption { font-size:9.5pt; text-align:center; color:#5a4d38; margin-top:1mm; }
+  .tip { background:#e9dcb9; border:1px solid var(--rule); padding:2mm 3mm; margin:3mm 0;
+    font-size:10pt; break-inside:avoid; }
+  .tip b { color:var(--accent); }
+  .warn { background:#ecd2c4; border:1.5px solid var(--accent); padding:2mm 3mm; margin:3mm 0;
+    font-size:10pt; break-inside:avoid; }
+  kbd { font:9.5pt monospace; border:1px solid #888; border-radius:2px; padding:0 1mm;
+    background:#fff8; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size:9.5pt; }
+  pre { background:#e9dcb9; border:1px solid var(--rule); padding:2mm 3mm; margin:3mm 0;
+    white-space:pre-wrap; break-inside:avoid; }
+  section { break-before:auto; margin-top:10mm; }
+  #inhalt, #k1, #anhang { break-before:page; margin-top:0; }
+  section h1 { break-after:avoid; }
+  p, li { orphans:3; widows:3; }
+  li { break-inside:avoid; }
+  .cover { text-align:center; padding-top:14mm; }
+  .cover p { text-align:center; }
+  .cover h1 { font-size:34pt; line-height:1.1; margin-bottom:5mm; }
+  .cover .sub { font-style:italic; font-size:13pt; margin-bottom:10mm; color:#4a4034; }
+  .cover .small { font-size:10pt; color:#5a4d38; margin-top:12mm; text-align:center; }
+  ol.toc { padding-left:8mm; line-height:1.9; }
+  ol.toc a { text-decoration:none; }
+  ul, ol { margin:0 0 2.5mm; padding-left:6mm; } li { margin-bottom:1mm; }
+  td.l, th.l { text-align:left; }
+  @media print {
+    body { background:none; }
+    .page { margin:0; padding:0; box-shadow:none; max-width:none; background:none; }
+    html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { background:var(--paper); }
+  }
+</style>
+</head>
+<body>
+<div class="page"><section style="break-before:auto" class="cover">
+<h1>THE HUM<br>BENEATH</h1>
+<p class="sub">Ein Dungeon-Abenteuer für den Sinclair QL</p>
+<figure class="cover"><img src="img/de/title.png" alt="Titelbild von The Hum Beneath"><figcaption>Das Titelbild.</figcaption></figure>
+<p class="small">Handbuch · Version v1.12-beta2 (erste öffentliche Betaversion)<br>Idee: Jungsi · Code: Claude und Jungsi · www.jungsi.de</p>
+</section>
+<section id="inhalt">
+<h1>Inhalt</h1>
+<ol class="toc">
+<li><a href="#k1">Willkommen</a></li>
+<li><a href="#k2">Schnellstart und Paket</a></li>
+<li><a href="#k3">Installation</a></li>
+<li><a href="#k4">Steuerung</a></li>
+<li><a href="#k5">Der Bildschirm</a></li>
+<li><a href="#k6">Die vier Katzen</a></li>
+<li><a href="#k7">Kampf</a></li>
+<li><a href="#k8">Wunden und Heilung</a></li>
+<li><a href="#k9">Beutel und Gegenstände</a></li>
+<li><a href="#k10">Erkunden</a></li>
+<li><a href="#k11">Speichern und Laden</a></li>
+<li><a href="#k12">Ergebnisseite und Punkte</a></li>
+<li><a href="#k13">Der Rat der Alten</a></li>
+<li><a href="#k14">Mitmachen: Betatest und Rückmeldung</a></li>
+<li><a href="#k15">Über dieses Spiel</a></li>
+<li><a href="#anhang">Anhang: Die Ebenen im Überblick (Spoiler-Warnung)</a></li>
+</ol>
+</section>
+<section id="k1">
+<h1>1. Willkommen</h1>
+<p class="motto">Ein tiefer Ton unter dem Moor</p>
+<p>Der Glutmoor-Clan lebt am Rand eines Moores, neben einem verlassenen Hof. Jeden Frühling
+bringt das Tauwetter Nebel, Frösche und gute Jagd. In diesem Jahr bringt es auch den
+<b>Hum</b>: einen tiefen, gleichmäßigen Ton aus der Erde, den nur die Jungen hören.</p>
+<p>Die Alten erzählen von den <b>Tiefenwächtern</b>, die einst unter die Erde hinabstiegen und
+nie heimkehrten. Niemand weiß, warum sie gingen. Niemand ist ihnen gefolgt.</p>
+<p>Heute Nacht schleichen vier junge Katzen über die Grenze des Lagers. Die Kellertür des
+Hofes steht offen. Du führst sie hinab, Schritt für Schritt durch acht Ebenen, bis zu dem,
+was dort unten ruft.</p>
+<h2>Was dich erwartet</h2>
+<ul>
+<li>Ein rundenbasiertes Rollenspiel in der Ich-Perspektive: Das Bild ändert sich nur, wenn du
+einen Schritt machst oder dich drehst.</li>
+<li>Vier Katzen mit festen Rollen, die sich ergänzen müssen.</li>
+<li>Acht Ebenen mit eigenen Gegnern, Gefahren und Rätseln. Nicht jede Ebene hat einen
+eigenen Wächter.</li>
+<li>Kratzzeichen der Tiefenwächter, die erzählen, was unten geschah.</li>
+<li>Drei verschiedene Enden. Welches du erreichst, hängt davon ab, wie du spielst.</li>
+</ul>
+<div class="elder">„Wer hinabgeht, soll nicht nur schlagen können. Er soll zuhören.“ – eine Älteste</div>
+<p>Das Spiel ist in 68000-Assembler für den Sinclair QL geschrieben und läuft im Modus 8
+(256 × 256 Bildpunkte, acht Farben). Im Titelmenü schaltest du zwischen Deutsch und Englisch um.</p>
+<h2>Eine erste öffentliche Beta</h2>
+<div class="tip"><b>Version v1.12-beta2</b> ist die erste öffentlich bereitgestellte Fassung. Sie ist
+eine Testversion: Es kann Fehler geben, also speichere oft. Du brauchst keine Erfahrung mit
+Dungeon-Crawlern, um mitzumachen – im Gegenteil, gerade Neulinge helfen uns. Auch ein
+Eindruck aus der ersten halben Stunde ist wertvoll (siehe Kapitel 14).</div>
+</section>
+<section id="k2">
+<h1>2. Schnellstart und Paket</h1>
+<h2>Was du brauchst</h2>
+<ul>
+<li>Einen Sinclair QL, Emulator oder FPGA-Nachbau mit mindestens <b>384 KB</b> Speicher
+(am MiSTer: 640 KB einstellen).</li>
+<li>Einen Weg, die Spieldateien als Laufwerk einzubinden (<b>win1_</b>, ein Verzeichnis oder ein Abbild).</li>
+</ul>
+<h2>Welcher Ordner passt zu dir?</h2>
+<table>
+<tr><th class="l">Du nutzt …</th><th class="l">Nimm …</th><th class="l">Kapitel</th></tr>
+<tr><td>Q-emuLator (Windows)</td><td class="l">Ordner <b>Q-emuLator</b>, als WIN1 einbinden</td><td class="l">3.1</td></tr>
+<tr><td>MiSTer (QL-Core)</td><td class="l"><b>WIN-Image/thehum.win</b></td><td class="l">3.2</td></tr>
+<tr><td>sQLux</td><td class="l"><b>WIN-Image/thehum.win</b> oder der Ordner <b>Q-emuLator</b> als Verzeichnis</td><td class="l">3.3</td></tr>
+<tr><td>QPC2</td><td class="l"><b>WIN-Image/thehum.win</b></td><td class="l">3.4</td></tr>
+<tr><td>Originalhardware</td><td class="l">je nach Massenspeicher</td><td class="l">3.5</td></tr>
+</table>
+<h2>Der Aufbau des Pakets</h2>
+<table>
+<tr><th class="l">Ordner / Datei</th><th class="l">Inhalt</th></tr>
+<tr><td>START_HERE.txt</td><td class="l">Kurzanleitung auf Deutsch und Englisch</td></tr>
+<tr><td>WIN-Image/thehum.win</td><td class="l">Laufwerksabbild mit BOOT und Spiel</td></tr>
+<tr><td>Q-emuLator/</td><td class="l">alle Spieldateien lose, mit BOOT für Q-emuLator; als Verzeichnis nutzbar</td></tr>
+<tr><td>Docs/</td><td class="l">dieses Handbuch (HTML und PDF, Deutsch und Englisch), Hilfeliste, Anleitung, Rückmeldebogen</td></tr>
+<tr><td>LICENSE</td><td class="l">Lizenz</td></tr>
+</table>
+<h2>Die Spieldateien im Ordner Q-emuLator</h2>
+<table>
+<tr><th class="l">Datei</th><th class="l">Inhalt</th></tr>
+<tr><td>boot</td><td class="l">Startdatei für Q-emuLator</td></tr>
+<tr><td>thehum</td><td class="l">Spiel zum direkten Starten (EXEC)</td></tr>
+<tr><td>LOADER_bas, INSTALL_bas</td><td class="l">SuperBASIC-Starthilfen</td></tr>
+<tr><td>hum_bin</td><td class="l">rohes Programm ohne Dateikopf</td></tr>
+<tr><td>hum_txt, hum_tde</td><td class="l">Texte Englisch, Deutsch</td></tr>
+<tr><td>hum_l1 … hum_l8</td><td class="l">die acht Ebenen</td></tr>
+<tr><td>hum_w1 … hum_w8, hum_s1 … hum_s8, hum_scr, hum_p0 … hum_p3</td><td class="l">Wände, Gegnerbilder, Titel- und Endbilder</td></tr>
+<tr><td>hum_sv0 … hum_sv4, hum_cfg</td><td class="l">Spielstände und Einstellungen (entstehen beim Spielen)</td></tr>
+</table>
+<p>Alle Dateien müssen auf demselben Laufwerk liegen. Das Spiel sucht sie im Standardverzeichnis,
+dann auf win1_, flp1_ und mdv1_.</p>
+<h2>Was getestet ist</h2>
+<table>
+<tr><th class="l">System</th><th class="l">Stand</th></tr>
+<tr><td>sQLux unter Linux, 384 und 640 KB</td><td class="l">getestet (Spiel, Speichern, Laden, WIN-Image und Verzeichnis)</td></tr>
+<tr><td>Q-emuLator unter Windows</td><td class="l">Version 4.3.1 (JS-ROM, 384 KB, Ordner als WIN1) getestet: Autostart, Spiel, Speichern und Laden, Sprachwechsel, Beenden und Neustart; das WIN-Image direkt unter Q-emuLator ist ungeprüft</td></tr>
+<tr><td>MiSTer, QL-Core mit QL-SD-ROM, 640 KB</td><td class="l">ein früherer Entwicklungsstand lief dort; diese Fassung ist noch nicht auf dem MiSTer geprüft</td></tr>
+<tr><td>QPC2, echte QL-Hardware, QL-SD</td><td class="l">nicht getestet, Kompatibilität erwartet</td></tr>
+<tr><td>Joystick / Gamepad</td><td class="l">eingebaut (siehe Kapitel 4); mit den vom Emulator zugeordneten Tasten getestet, kein echter Joystick</td></tr>
+</table>
+</section>
+<section id="k3">
+<h1>3. Installation</h1>
+<p>Kurz: Verzeichnis oder Abbild als <b>win1_</b> einbinden, mindestens 384 KB RAM, neu starten.
+Die Einzelheiten hängen vom System ab.</p>
+<h2 id="k31">3.1 Q-emuLator unter Windows</h2>
+<ol>
+<li>Das ZIP entpacken.</li>
+<li>Q-emuLator starten.</li>
+<li>Den Ordner <b>Q-emuLator</b> aus dem Paket als <b>WIN1</b> einbinden (in den Einstellungen des
+Emulators für Massenspeicher oder Festplatten; die Bezeichnung der Menüpunkte hängt von der
+Version ab).</li>
+<li>Mindestens <b>384 KB</b> RAM einstellen.</li>
+<li>Den emulierten QL neu starten.</li>
+<li><kbd>F1</kbd> oder <kbd>F2</kbd> drücken.</li>
+<li>Das Spiel startet über die Datei <b>boot</b> von selbst.</li>
+</ol>
+<p>Startet es nicht von selbst, gib von Hand ein:</p>
+<pre>LRUN win1_LOADER_bas</pre>
+<p>oder alternativ:</p>
+<pre>LRUN win1_INSTALL_bas</pre>
+<div class="warn"><b>Nicht empfohlen:</b> <code>EXEC_W win1_thehum</code> funktionierte in der getesteten
+Q-emuLator-Konfiguration nicht. Nimm den Autostart oder einen der beiden LRUN-Befehle.</div>
+<p>Spielstände (hum_sv0 … hum_sv4) und Einstellungen (hum_cfg) legt das Spiel auf dem Laufwerk
+ab, von dem es gestartet wurde, also im eingebundenen Ordner. Das wurde mit Q-emuLator 4.3.1
+bestätigt. Sichere den Ordner, bevor du eine neue Fassung einspielst.</p>
+<p>Wenn du das Spiel beendest und erneut startest, kann ein zweiter Start ohne Neustart des
+emulierten QL scheitern, weil der Loader Speicher reserviert. Starte den emulierten QL dann neu.</p>
+<h2 id="k32">3.2 MiSTer</h2>
+<p>Das normale OS-ROM des QL-Cores kennt kein <b>win1_</b>. Du brauchst ein ROM mit QL-SD-Treiber:</p>
+<ol>
+<li>Lade <b>MiSTer_QL_OS_qlsd109.zip</b> von www.kilgus.net/soft herunter, entpacke es und
+kopiere alle Dateien nach <b>/media/fat/QL</b>.</li>
+<li>Kopiere auch <b>WIN-Image/thehum.win</b> dorthin.</li>
+<li>Starte den MiSTer und wähle den QL-Core.</li>
+<li>F12: RAM auf <b>640K</b> stellen.</li>
+<li>F12: „Mount HD image“, dann <b>thehum.win</b> wählen.</li>
+<li>F12: „Load OS ROM“, dann das ROM mit QL-SD-Treiber wählen.</li>
+<li><kbd>F1</kbd> oder <kbd>F2</kbd> drücken: Das Spiel startet von win1_.</li>
+</ol>
+<p>Ein früherer Entwicklungsstand lief am MiSTer; diese Fassung ist dort noch nicht geprüft.</p>
+<h2 id="k33">3.3 sQLux</h2>
+<p>sQLux unter Linux ist die Plattform, auf der das Spiel getestet wurde. Zwei Möglichkeiten:</p>
+<ul>
+<li><b>Verzeichnis:</b> Den Inhalt des Ordners <b>Q-emuLator</b> in ein Verzeichnis legen, es als
+Laufwerk einbinden (zum Beispiel <code>DEVICE = MDV1,/pfad/zum/ordner/,qdos-like</code> in der
+sqlux.ini), RAMTOP 384 oder mehr, dann <code>EXEC_W mdv1_thehum</code>. Bei einem anderen
+Laufwerk ersetzt du <code>mdv1_</code> durch dessen Namen.</li>
+<li><b>WIN-Image:</b> <code>DEVICE = WIN1,/pfad/zu/thehum.win,qdos-fs</code>. Das Abbild enthält
+BOOT und startet beim Hochfahren von selbst.</li>
+</ul>
+<div class="tip"><b>Meldet EXEC „bad parameter“?</b> Dann fehlt der QDOS-Kopf der Datei, etwa nach
+dem Kopieren vom PC. Starte einmal <b>INSTALL_bas</b> (Laufwerk in Zeile 30 anpassen) oder lade
+das Spiel von Hand:<br>
+<code>a=RESPR(28672):LBYTES win1_hum_bin,a:CALL a+20</code></div>
+<h2 id="k34">3.4 QPC2</h2>
+<p>Binde <b>WIN-Image/thehum.win</b> als WIN1 ein und stelle mindestens 384 KB RAM ein. Das
+Abbild startet über die enthaltene BOOT-Datei. Diese Kombination wurde nicht getestet; wir
+erwarten, dass sie funktioniert. Berichte sind willkommen.</p>
+<h2 id="k35">3.5 Originalhardware</h2>
+<p>Das Spiel braucht einen QL mit mindestens 384 KB RAM (Speichererweiterung) und einen
+Massenspeicher mit QL-SD-, QXL.WIN- oder vergleichbarem Treiber, der <b>win1_</b> (oder flp1_,
+mdv1_) bereitstellt. Auf echter Hardware wurde das Spiel noch nicht getestet; eine Garantie
+können wir nicht geben.</p>
+<h2>Neue Fassungen und Spielstände sichern</h2>
+<p>Spielstände und Einstellungen liegen im Laufwerk des Spiels. Ein neues Abbild enthält
+keine. Arbeite beim Wechsel einer Fassung immer an Kopien und sichere die Spielstände
+vorher. Mit <b>qxltool</b> überträgst du sie von Hand; die Anleitung <b>LIESMICH_README.txt</b>
+zeigt die Befehle. Ein Ordner lässt sich einfach kopieren.</p>
+</section>
+<section id="k4">
+<h1>4. Steuerung</h1>
+<table>
+<tr><th class="l">Taste</th><th class="l">Wirkung</th></tr>
+<tr><td>Hoch / Runter</td><td class="l">einen Schritt vor oder zurück</td></tr>
+<tr><td>Links / Rechts</td><td class="l">auf der Stelle drehen</td></tr>
+<tr><td>Umschalt + Links/Rechts</td><td class="l">zur Seite treten</td></tr>
+<tr><td>Leertaste</td><td class="l">Menü: Beutel, Katzen, Spiel</td></tr>
+<tr><td>I</td><td class="l">Beutel</td></tr>
+<tr><td>C</td><td class="l">Katzentafel mit Werten und Ausrüstung</td></tr>
+<tr><td>M</td><td class="l">Karte</td></tr>
+<tr><td>S</td><td class="l">Schleichen ein oder aus</td></tr>
+<tr><td>H</td><td class="l">Tastenhilfe; ein zweites H zeigt die Fertigkeiten, ein drittes schließt</td></tr>
+<tr><td>ESC</td><td class="l">Spielmenü</td></tr>
+</table>
+<h2>In Menüs</h2>
+<p>Hoch und Runter wählen. Leertaste, Enter oder Rechts nehmen den Eintrag. Links oder ESC
+gehen zurück.</p>
+<h2>Joystick und Gamepad</h2>
+<p>Das Spiel unterstützt Joysticks: CTL1 verhält sich wie die Cursortasten, die Leertaste ist das
+Feuer. CTL2 steuert über F1 bis F5 (F1 links, F2 runter, F3 rechts, F4 hoch, F5 Feuer). Am MiSTer
+meldet der Core das erste Gamepad als F1 bis F5 und das zweite als Cursortasten; beide sind
+vorgesehen. Getestet wurde die Steuerung mit der Tastatur und mit den F-Tasten, die der Emulator
+zuordnet. Ein echter Joystick oder ein echtes Gamepad wurde noch nicht ausprobiert.</p>
+<div class="tip"><b>Rat:</b> Solange die Karte offen ist, läufst du nicht. Eine Pfeiltaste
+schließt sie wieder.</div>
+<figure><img src="img/de/help1.png" alt="Hilfeseite mit den Tasten"><figcaption>Die Taste <kbd>H</kbd> zeigt die Tasten im Spiel; ein zweites <kbd>H</kbd> die Fertigkeiten.</figcaption></figure>
+<h2>Deine ersten Schritte</h2>
+<ul>
+<li><b>Bewegung:</b> Hoch und Runter gehen einen Schritt, Links und Rechts drehen auf der Stelle. Das Bild ändert sich nur, wenn du einen Schritt machst oder dich drehst.</li>
+<li><b>Karte:</b> Mit <kbd>M</kbd> siehst du, wo ihr schon wart. Schau öfter hin, damit du dich nicht verläufst.</li>
+<li><b>Katzentafel:</b> Rechts siehst du Lebenspunkte und Zustand aller vier Katzen. Mit <kbd>C</kbd> bekommst du alle Werte.</li>
+<li><b>Meldungen:</b> Lies sie. Der Späher warnt vor Fallen, und Fundstücke und Wunden stehen dort. Eine Taste führt weiter.</li>
+<li><b>Wunden:</b> Eine blutende Katze verliert laufend Lebenspunkte. Versorge sie bald mit Moos, am besten über den Moosverband der Heilerin (Kapitel 8).</li>
+<li><b>Speichern:</b> Mit <kbd>ESC</kbd> und „Speichern“ sicherst du den Stand. Speichere oft, am besten auf mehreren Plätzen.</li>
+</ul>
+
+</section>
+<section id="k5">
+<h1>5. Der Bildschirm</h1>
+<figure><img src="img/de/game.png" alt="Spielbildschirm"><figcaption>Links das Sichtfenster, rechts die Katzentafel, darunter die Meldungszeilen.</figcaption></figure>
+<h2>Das Sichtfenster</h2>
+<p>Du siehst den Gang vor dir einige Felder weit. Türen, Hebel und andere Besonderheiten
+siehst du erst, wenn du nahe genug bist.</p>
+<h2>Die Katzentafel</h2>
+<p>Für jede Katze zeigt die Tafel Name, Rolle, Lebenspunkte und Zustand. Hat eine Katze mehr als
+einen Zustand, steht hinter dem wichtigsten ein „+“ (zum Beispiel „Riss+“). Die Taste
+<b>C</b> nennt dann alle. Eine gefallene Katze zeigt nur „Gefallen“. Sind die höchsten
+Lebenspunkte gesenkt, steht „Geschwächt“ statt „Unverletzt“.</p>
+<figure><img src="img/de/sheet.png" alt="Katzentafel mit Werten"><figcaption>Taste <kbd>C</kbd>: Werte, Moos und was zum nächsten Rang fehlt.</figcaption></figure>
+<h2>Die Meldungen</h2>
+<p>Unter dem Bild erscheinen Meldungen: Kratzzeichen, Funde, Warnungen des Spähers und das
+Ergebnis von Kämpfen. Eine Taste führt weiter.</p>
+<h2>Die Karte</h2>
+<p>Die Taste <b>M</b> zeigt, was die Gruppe gesehen hat. Gegner siehst du dort nie, und Orte, an
+denen du noch nicht warst, bleiben leer. Der gelbe Pfeil ist die Gruppe.</p>
+<figure><img src="img/de/map.png" alt="Die Karte"><figcaption>Die Karte zeigt nur, was die Gruppe gesehen hat.</figcaption></figure>
+</section>
+<section id="k6">
+<h1>6. Die vier Katzen</h1>
+<div class="elder">„Vier gingen hinunter, und keine ist wie die andere. Merkt euch das,
+bevor ihr die erste Tür aufstoßt.“ – eine Älteste des Glutmoor-Clans</div>
+<p>Du führst vier junge Katzen des Glutmoor-Clans durch acht Ebenen unter dem Moor.
+Jede hat eine feste Rolle, die sich nicht ändert. Die Rolle entscheidet, was die Katze
+im Kampf kann und wofür du sie unterwegs brauchst. Die Namen sind nur Vorschläge: Vor
+dem Start kannst du jede Katze selbst benennen.</p>
+<h2>Die Werte im Überblick</h2>
+<table>
+<tr><th>Katze und Rolle</th><th>LP</th><th>Angriff</th><th>Abwehr</th><th>Tempo</th><th>Spürsinn</th></tr>
+<tr><td>Aschkralle, Kämpfer</td><td>20</td><td>6</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td>Moosfarn, Heilerin</td><td>12</td><td>2</td><td>2</td><td>3</td><td>2</td></tr>
+<tr><td>Flinkschnurr, Späher</td><td>9</td><td>3</td><td>1</td><td>6</td><td>5</td></tr>
+<tr><td>Seggenpelz, Jäger</td><td>14</td><td>4</td><td>2</td><td>4</td><td>3</td></tr>
+</table>
+<p><b>LP</b> sind die Lebenspunkte, <b>Angriff</b> und <b>Abwehr</b> entscheiden, wie hart
+ein Schlag trifft, und <b>Tempo</b> bestimmt, wer in einer Runde zuerst dran ist.
+Der <b>Spürsinn</b> zählt außerhalb von Kämpfen: Er entscheidet, wie gut eine Katze Fallen,
+Verstecktes und Beute findet.</p>
+<h2>Aschkralle, der Kämpfer</h2>
+<p>Aschkralle hält am meisten aus und schlägt am härtesten zu. Sie steht im Kampf vorne,
+und die Gegner greifen sie bevorzugt an. Dafür ist sie langsam und findet selten etwas.</p>
+<p>Geht Aschkralle in <b>Deckung</b>, zieht sie alle Angriffe auf sich und schützt damit
+die anderen drei (<b>Gruppenschutz</b>). Keine andere Katze kann das. Wer in Deckung steht,
+erleidet nur halben Schaden und bekommt keine neue Wunde, nur Verletzungen.</p>
+<h2>Moosfarn, die Heilerin</h2>
+<p>Moosfarn kämpft kaum, ist aber die wichtigste Katze der Gruppe. Sie trägt bis zu neun
+Moos, die anderen nur drei. Ihre Fertigkeiten:</p>
+<ul>
+<li><b>Moosverband:</b> Stillt eine Blutung sofort und heilt ein wenig (+3 LP). Kostet ein Moos. Das
+Spiel wählt das Moos selbst (siehe Kapitel 8).</li>
+<li><b>Fest andrücken:</b> Kostet nichts und senkt die Blutung um eine Stufe, bis der
+Kampf vorbei ist (nur im Kampf).</li>
+<li><b>Kräuter:</b> Heilen Gift. Kosten ein Kraut.</li>
+<li><b>Sternzauber:</b> Die ganze Gruppe nimmt drei Runden lang nur halben Schaden.</li>
+<li><b>Sternenruf:</b> Richtet eine gefallene Katze wieder auf. Kostet zwei Moos.</li>
+<li><b>Sammeln:</b> Sucht an einer Sammelstelle nach Moos und Kräutern. Passt nicht alles in den Vorrat, bleibt der Rest liegen und kann später geholt werden.</li>
+</ul>
+<div class="tip"><b>Rat:</b> Schick Moosfarn nie ohne Moos in einen Kampf.
+Das einfache Moosauflegen der anderen Katzen hilft nur gegen Kratzer und kostet einen ganzen Zug.</div>
+<h2>Flinkschnurr, der Späher</h2>
+<p>Flinkschnurr ist die schnellste Katze, aber auch die zerbrechlichste. Beim Gehen warnt
+sie vor Fallen bis zu zwei Schritte weit und meldet Gegner bis zu zwei Felder entfernt. Ab dem
+Rang <b>Moorgänger</b> kann sie im Kampf einmal <b>Lücke finden</b>: Die Abwehr des Gegners
+sinkt vier Runden lang um 2. Hat ein Gegner gar keine Abwehr, gibt es keine Lücke, und
+Flinkschnurr behält ihren Zug.</p>
+<h2>Seggenpelz, der Jäger</h2>
+<p>Seggenpelz teilt gut aus und hält mehr aus als der Späher. Außerhalb von Kämpfen
+<b>spürt</b> sie Beute auf. Danach ist die Beute eine Weile scheu. Ab dem Rang
+<b>Springer</b> beherrscht sie den <b>Ansprung</b>: Er gelingt <b>einmal je Kampf</b>, trifft zu 95 %
+und richtet das Eineinhalbfache ihres Angriffs minus die halbe Abwehr an, manchmal noch ein Viertel mehr.
+Auch ein Fehlschlag verbraucht ihn. Er gelingt nur aus der vorderen Reihe.</p>
+<div class="tip"><b>Rat:</b> Setze ihn gleich zu Beginn gegen den stärksten Gegner ein. Gegen
+manche Gegner ist er riskant: Wer den Schlag kopiert, gibt ihn in voller Höhe zurück.</div>
+<h2>Vorne und hinten</h2>
+<p>Im Kampf stehen zwei Katzen vorne und zwei hinten: Aschkralle und Seggenpelz vorne,
+Moosfarn und Flinkschnurr hinten. Die Gegner zielen meistens auf die vordere Reihe, nur
+selten auf die hintere. Dafür schlagen Katzen aus der hinteren Reihe nur halb so hart zu,
+und der Ansprung gelingt nur von vorne. Hinten stehen also die, die ohnehin nicht
+kämpfen sollen.</p>
+<h2>Ränge</h2>
+<p>Erfahrung bringt neue Ränge. Jeder Aufstieg gibt der Katze <b>+3 Lebenspunkte</b> und
+<b>+1 Angriff</b>. Es gibt <b>keine Vollheilung</b>: Bestehende Wunden, Vergiftungen und gesenkte
+höchste Lebenspunkte bleiben, und eine gefallene Katze steht durch einen Rangaufstieg nicht auf.
+Es gibt sechs Ränge:</p>
+<p style="text-align:center"><b>Junges · Springer · Moorgänger · Glutwache · Tiefgänger · Herzgänger</b></p>
+<p>Wie viel Erfahrung zum nächsten Rang fehlt, zeigt die Tafel mit der Taste <kbd>C</kbd>.</p>
+</section>
+<section id="k7">
+<h1>7. Kampf</h1>
+<p>Wer in eine Gegnergruppe läuft oder von ihr erwischt wird, kämpft. Der Kampf läuft in
+Runden. Jede Katze wählt in ihrem Zug:</p>
+<ul>
+<li><b>Angriff:</b> ein Schlag auf den vordersten Gegner.</li>
+<li><b>Deckung:</b> halber Schaden und drei Punkte mehr Abwehr bis zum nächsten Zug. Wer in Deckung steht, verliert trotzdem Lebenspunkte, bekommt durch den Treffer aber keine neue blutende Wunde und keine Vergiftung.</li>
+<li><b>Fertigkeit:</b> die besondere Fähigkeit der Rolle (siehe Kapitel 6).</li>
+<li><b>Gegenstand:</b> etwas aus dem Beutel benutzen. Das kostet den Zug.</li>
+<li><b>Flucht:</b> ein Versuch, dem Kampf zu entkommen. Gegen manche starke Gegner gibt es
+keine Flucht.</li>
+</ul>
+<figure><img src="img/de/fight.png" alt="Kampfbild mit Gegnerkasten"><figcaption>Oben rechts der Gegnerkasten: Name, Zahl, Lebenspunkte, Bild, Angriff, Abwehr und besondere Fähigkeit. Links das Kampfmenü.</figcaption></figure>
+<h2>Der Gegnerkasten</h2>
+<p>Oben rechts im Sichtfenster zeigt ein Kasten den Gegner: Name und Zahl, die Lebenspunkte
+jedes Gegners (die Farbe zeigt, wie schwer er verletzt ist), sein Bild, Angriff und Abwehr
+und was er kann. Nach dem Kampf verschwindet er wieder. Bei mehr als vier Gegnern steht
+die zweite Reihe der Lebenspunkte darunter.</p>
+<h2>Gemischte Gruppen</h2>
+<p>Manche Gruppen haben einen Anführer anderer Art, zum Beispiel zwei Ratten und eine
+Riesenspinne. Der Kasten zeigt dann die Zahl und ein „+“ („2 Ratten +1“). Zuerst siehst du
+die Ratte, später die Spinne.</p>
+<h2>Deckung und Gruppenschutz</h2>
+<p>Jede Katze kann Deckung halten. Nur der Kämpfer zieht dabei alle Angriffe auf sich und
+schützt die anderen drei.</p>
+<h2>Der weite Schlag</h2>
+<p>Starke Gegner holen manchmal weit aus. Du erkennst es an einem „!“ hinter ihren
+Lebenspunkten. Ihr nächster Schlag trifft sicher und doppelt so hart. Das ist der Moment
+für Deckung, den Schutz des Kämpfers oder für Heilung.</p>
+<h2>Ansprung und Lücke</h2>
+<p>Der <b>Ansprung</b> des Jägers geht einmal je Kampf, trifft fast immer und hart
+(auch ein Fehlschlag verbraucht ihn) und nur aus der vorderen Reihe. Die <b>Lücke</b> des Spähers
+senkt die Abwehr eines Gegners um 2, vier Runden lang, einmal je Kampf. Bei Gegnern ohne
+Abwehr gibt es keine Lücke. Der Späher behält dann seinen Zug.</p>
+<h2>Nach dem Kampf</h2>
+<p>Für gewonnene Kämpfe gibt es Erfahrung. Ein Kratzer blutet nach dem Kampf noch kurz weiter. Eine
+gefallene Katze bleibt liegen. Wie sie wieder aufsteht, steht im nächsten Kapitel.</p>
+</section>
+<section id="k8">
+<h1>8. Wunden und Heilung</h1>
+<h2>Wunden</h2>
+<p>Krallen, Bisse und Dornen hinterlassen <b>blutende Wunden</b>. Alle vier Schritte und in
+jeder Kampfrunde verliert die Katze Lebenspunkte, bis jemand sie versorgt. Solange eine
+Katze blutet oder vergiftet ist, erholt sie sich beim Gehen nicht.</p>
+<table>
+<tr><th class="l">Zustand</th><th>Verlust</th><th class="l">Was hilft</th></tr>
+<tr><td>Kratzer</td><td>1 LP</td><td class="l">Moos auflegen (jede Katze), Moosverband, Spinnwebverband; hört nach acht Schritten ohne Kampf von selbst auf</td></tr>
+<tr><td>Riss</td><td>2 LP</td><td class="l">Moosverband der Heilerin, Spinnwebverband</td></tr>
+<tr><td>Tiefe Wunde</td><td>3 LP</td><td class="l">Moosverband mit Moor- oder Glühkappenmoos (Trockenmoos genügt nicht); senkt die höchsten Lebenspunkte, bis sie versorgt ist</td></tr>
+<tr><td>Gift</td><td>1 LP</td><td class="l">Kräuter kauen (Heilerin), Moosverband mit Glühkappenmoos; Distelamulett schützt</td></tr>
+<tr><td>Angst</td><td>–</td><td class="l">Mohnsamen; endet mit dem Kampf. Eine verängstigte Katze verliert mit 50 % Chance ihren Zug; Deckung verhindert Angst nicht.</td></tr>
+</table>
+<p>Eine blutende Katze warnt, wenn sie bald fällt. Es gibt auch Orte, die alles heilen
+(Rastplätze, siehe Kapitel 10).</p>
+<h2>Moos</h2>
+<p><b>Moormoos</b> stillt jede Blutung, auch tiefe Wunden. <b>Trockenmoos</b> ist schwächer: Es
+hilft gegen Kratzer und Risse, nicht gegen tiefe Wunden. <b>Glühkappenmoos</b> ist das stärkste:
+Es stillt jede Blutung und heilt zusätzlich Gift.</p>
+<p>Zwei Wege, Moos zu benutzen, unterscheiden sich:</p>
+<ul>
+<li><b>Moos auflegen</b> kann jede Katze, aber nur gegen Kratzer. Es kostet einen ganzen Zug.</li>
+<li><b>Moosverband</b> kann nur die Heilerin. Er hilft auch bei Rissen, tiefen Wunden und (mit
+Glühkappenmoos) Gift und gibt 3 Lebenspunkte. Das Spiel wählt das Moos selbst: Ist die Katze vergiftet und die Gruppe hat Glühkappenmoos, nimmt es zuerst dieses, denn nur Glühkappenmoos heilt Gift. Sonst nimmt es das schwächste Moos, das noch hilft: zuerst Trockenmoos, dann Moormoos, dann Glühkappenmoos; bei einer tiefen Wunde nur Moormoos oder Glühkappenmoos.</li>
+</ul>
+<h2>Der Spinnwebverband</h2>
+<p>Er unterdrückt die Blutung, <b>heilt aber keine Wunde</b>: Solange der Verband hält (im Kampf und danach zehn Schritte lang, beim Gehen heruntergezählt), verliert die Katze keine Lebenspunkte durch die Blutung. Die Wunde selbst bleibt, und die Katze erholt sich beim Gehen auch nicht. Danach blutet die Katze weiter, wenn sie nicht
+anders versorgt wurde. Gift heilt er nicht. Bei gefallenen oder nicht blutenden Katzen lehnt das
+Spiel die Anwendung ab, ohne den Verband zu verbrauchen.</p>
+<h2>Lebenspunkte zurück</h2>
+<table>
+<tr><th class="l">Quelle</th><th>LP</th><th class="l">Hinweis</th></tr>
+<tr><td>Gehen</td><td>+1</td><td class="l">alle 10 Schritte, jede stehende Katze ohne Blutung und ohne Vergiftung</td></tr>
+<tr><td>Ringelblume</td><td>+5</td><td class="l">Gegenstand</td></tr>
+<tr><td>Frische Beute</td><td>+4</td><td class="l">Gegenstand</td></tr>
+<tr><td>Alte Beute</td><td>+2</td><td class="l">jedes vierte Mal vergiftet sie</td></tr>
+<tr><td>Moosverband</td><td>+3</td><td class="l">Heilerin; stillt auch die Blutung</td></tr>
+<tr><td>Rangaufstieg</td><td>+3</td><td class="l">nur für diese Katze, keine Vollheilung</td></tr>
+<tr><td>Rastplatz</td><td>alle</td><td class="l">begrenzt, vorher fragt das Spiel</td></tr>
+</table>
+<h2>Gefallene Katzen</h2>
+<p>Fällt eine Katze (0 Lebenspunkte), bleibt sie liegen, auch nach einem Sieg. Sie steht
+<b>nie von allein</b> auf, weder durch Gehen noch durch Warten, und auch nicht durch einen
+Rangaufstieg. Es gibt vier Wege zurück:</p>
+<ul>
+<li>Der <b>Sternenruf</b> der Heilerin (zwei Moos, außerhalb von Kämpfen) richtet sie mit
+einem Viertel der Lebenspunkte auf.</li>
+<li><b>Sonderregel der Heilerin:</b> Ist die Heilerin selbst gefallen, weckt das Sternvolk
+sie nach einem <b>gewonnenen Kampf</b> mit einem Lebenspunkt. Dann kann sie den Sternenruf
+einsetzen.</li>
+<li>Die <b>Sternvolkfeder</b>, einmal je Ebene, stellt die Trägerin sofort wieder auf.</li>
+<li>Ein <b>Rastplatz</b> stellt sie mit vollen Lebenspunkten auf.</li>
+</ul>
+<div class="tip"><b>Rat:</b> Wer vor einem Wächter Moos spart, hat es später nötiger.
+Frag dich, ob du es lieber jetzt oder nach dem Kampf einsetzt.</div>
+</section>
+<section id="k9">
+<h1>9. Beutel und Gegenstände</h1>
+<p>Der Beutel (Taste <b>I</b>) fasst zwölf Arten von Gegenständen, von jeder bis zu 99 Stück.
+Moos trägt jede Katze selbst: die Heilerin bis zu neun, die anderen bis zu drei.</p>
+<figure><img src="img/de/pack.png" alt="Der Beutel"><figcaption>Taste <kbd>I</kbd>: der Beutel (zu Beginn leer) und das Moos der Katzen.</figcaption></figure>
+<h2>Heilen und Versorgen</h2>
+<ul>
+<li><b>Moormoos, Trockenmoos, Glühkappenmoos:</b> stillen Blutungen (siehe Kapitel 8).</li>
+<li><b>Kraut:</b> heilt Gift.</li>
+<li><b>Ringelblume:</b> heilt fünf Lebenspunkte.</li>
+<li><b>Spinnwebverband:</b> unterdrückt eine Blutung, im Kampf und zehn Schritte lang.</li>
+<li><b>Mohnsamen:</b> nimmt die Angst.</li>
+<li><b>Frische und Alte Beute:</b> frische stärkt, alte nur wenig und macht manchmal krank.</li>
+</ul>
+<p>Wer eine Heilung nicht braucht, bekommt die Meldung „braucht das nicht“. Der Gegenstand
+bleibt, und es vergeht keine Zeit.</p>
+<h2>Ausrüstung</h2>
+<p>Jede Katze trägt ein Stück. Es wirkt nur, wenn es angelegt ist: Leertaste, Katze, Anlegen.
+Im Kampf geht das über „Gegenstand“ und kostet den Zug. Wechseln ist jederzeit möglich. Ist
+der Beutel voll, klappt der Tausch nur, wenn das neue Stück den Platz des alten freimacht.</p>
+<ul>
+<li><b>Dornenhalsband:</b> +1 Abwehr, am besten vorne.</li>
+<li><b>Distelamulett:</b> schützt vor Gift.</li>
+<li><b>Sternvolkfeder:</b> stellt die Trägerin einmal je Ebene sofort wieder auf.</li>
+<li><b>Laternensplitter:</b> zeigt Fallen drei Schritte weit und macht Verborgenes sichtbar.</li>
+</ul>
+<h2>Echokiesel</h2>
+<p>Ein geworfener Echokiesel lockt Gegner von dir weg. Jagende Gruppen bis sechs Felder weit
+hören auf zu jagen und bleiben stehen. Das gilt nicht für Wächter, Flatternde und
+Schwimmer. Du hast nur wenige davon.</p>
+<h2>Schlüsselstücke</h2>
+<p>Schlüssel, Ventilräder, Hebel, Totems und Steine brauchst du, um Wege zu öffnen. Sie
+haben immer Platz: Ist der Beutel voll, wirft das Spiel einen anderen Gegenstand ab und
+meldet es.</p>
+<p>Siehst du etwas auf dem Boden, nimm es mit. Passt nicht alles in den Beutel, bleibt der
+Rest liegen und kann später geholt werden.</p>
+</section>
+<section id="k10">
+<h1>10. Erkunden</h1>
+<h2>Kratzzeichen</h2>
+<p>An den Wänden haben die verschollenen Tiefenwächter Zeichen hinterlassen. Sie erzählen,
+was unten geschah. Es lohnt sich, jedes zu finden und zu lesen.</p>
+<h2>Fallen und Gegner</h2>
+<p>Der Späher warnt vor Fallen bis zu zwei Schritte weit, in alle Richtungen, aber nicht durch
+Wände und geschlossene Türen. Die Warnung nennt die Richtung („voraus“, „links“, „rechts“,
+„hinter uns“). Mit dem Laternensplitter sieht die Gruppe Fallen drei Schritte weit. Gegner
+meldet der Späher bis zu zwei Felder voraus.</p>
+<h2>Schleichen</h2>
+<p>Die Taste <b>S</b> schaltet das Schleichen ein oder aus. Du kommst langsamer voran, aber
+leise. Die Blassen bleiben dann ruhig, und du kannst friedlich an ihnen vorbei. Alle anderen
+Gegner bewegen sich beim Schleichen doppelt so oft; wer schleicht, begegnet ihnen also eher.</p>
+<h2>Wasser</h2>
+<p>Im Wasser kommst du nur zäh voran. Die Gegner bekommen bei jedem Schritt im Wasser einen
+zusätzlichen Zug. Das Spiel meldet es, wenn du vom Trockenen ins Wasser trittst.</p>
+<h2>Fallen</h2>
+<p>Löst eine Falle aus, nennt das Spiel Ursache und Verlust. Hat der Späher gewarnt, lohnt sich
+ein Umweg.</p>
+<h2>Fundstellen und Verstecktes</h2>
+<p><b>Sammelstellen</b> für Moos und Kräuter bemerkt die Heilerin, wenn sie darauf steht; die
+Karte zeigt die Stelle dann als grünen Punkt. Sammeln geht nur außerhalb von Kämpfen, genau auf
+dem Feld. Was nicht mitkommt, weil der Vorrat voll ist, bleibt an der Stelle liegen; die Heilerin kann es später holen, sobald wieder Platz ist. Hinter manchen Wänden liegen
+<b>Geheimkammern</b>; der Laternensplitter hilft, sie zu finden. Passt nicht alles in den
+Beutel, bleibt der Rest in der Kammer.</p>
+<h2>Beute aufspüren</h2>
+<p>Außerhalb von Kämpfen kann die Jägerin Beute aufspüren. Danach ist die Beute eine Weile
+scheu, rund dreißig Schritte lang.</p>
+<h2>Rastplätze</h2>
+<p>Ein Rastplatz heilt alle Katzen und stellt Gefallene auf. Jeder Platz hilft aber nur
+dreimal, und das Spiel fragt vorher, ob du rasten willst. Wie oft du insgesamt gerastet hast,
+beeinflusst am Ende die Punkte (Kapitel 12). Das soll dich nicht vom Rasten abhalten, wenn du es
+brauchst.</p>
+<h2>Wächter und Rätsel</h2>
+<p>Nicht jede Ebene hat einen eigenen Wächter, aber viele Wege sind versperrt: Manche öffnen
+sich erst mit einem Schlüsselstück, andere mit Ventilrädern oder Hebeln. Wenn du nicht
+weiterkommst, hilft oft ein zweiter Blick auf die Karte.</p>
+<p>Jedes neue Spiel legt Gegner, Gegenstände und Fallen an andere Stellen: Es gibt festgelegte
+Alternativen, aus denen das Spiel auswählt. Die Grundrisse der Ebenen bleiben gleich.</p>
+<h2>Hilfen</h2>
+<p>Die Datei <b>HILFEN_REMEDIES.txt</b> fasst zusammen, was gegen Wunden, Gift und Gefahren
+hilft, mit Kartenlegende.</p>
+</section>
+<section id="k11">
+<h1>11. Speichern und Laden</h1>
+<p>Das Spielmenü (ESC) bietet <b>Speichern</b> mit drei Plätzen. Außerdem speichert das
+Spiel von selbst, abwechselnd in „Auto 1“ und „Auto 2“. So bleibt immer der vorletzte Stand
+als Rückfall.</p>
+<figure><img src="img/de/menu.png" alt="Das Spielmenü"><figcaption>Die Taste <kbd>ESC</kbd> öffnet das Spielmenü: Speichern, Laden, Ton, Autospeichern, Beenden.</figcaption></figure>
+<table>
+<tr><th class="l">Autospeichern</th><th class="l">Wann</th></tr>
+<tr><td>Ebene</td><td class="l">bei jedem Ebenenwechsel (Standard)</td></tr>
+<tr><td>Kampf</td><td class="l">auch nach jedem gewonnenen Kampf</td></tr>
+<tr><td>100 Schritte</td><td class="l">auch alle 100 Schritte</td></tr>
+<tr><td>Aus</td><td class="l">nie</td></tr>
+</table>
+<p>Das Lademenü zeigt den neuesten Autostand oben. Jede Zeile nennt die Ebene und wie viel
+des Spiels geschafft ist. Spielstände (hum_sv0 … hum_sv4) und Einstellungen (hum_cfg, zum
+Beispiel die Sprache) liegen auf dem Laufwerk, von dem das Spiel gestartet wurde. Unter ESC
+schaltest du auch den Ton an oder aus.</p>
+<h2>Spielstände bei neuen Fassungen</h2>
+<p>Ein neues Abbild oder Paket enthält keine Spielstände. Sichere deine Dateien vor jedem
+Wechsel, arbeite an Kopien und übertrage die Spielstände von Hand (siehe Kapitel 3 und die
+Anleitung <b>LIESMICH_README.txt</b>). Ein Spielstand sollte nur zu einer Fassung geladen werden,
+für die das ausdrücklich angegeben ist.</p>
+<div class="tip"><b>Rat:</b> Speichere vor jeder schweren Stelle von Hand, in einen eigenen Platz.
+Dann kannst du es mit besser vorbereiteten Katzen noch einmal versuchen.</div>
+</section>
+<section id="k12">
+<h1>12. Ergebnisseite und Punkte</h1>
+<p>Nach dem Ende zeigt das Spiel deine Reise. Die Seite listet, soweit sie zutreffen, diese
+Teile und die Summe:</p>
+<figure><img src="img/de/results.png" alt="Ergebnisseite"><figcaption>Beispiel einer Ergebnisseite aus einem Testlauf; die Werte sind nicht typisch.</figcaption></figure>
+<table>
+<tr><th class="l">Teil</th><th class="l">Wofür</th></tr>
+<tr><td>Reise</td><td class="l">Fortschritt der Reise in Prozent, mal 10 (Tiefe, Erkundung, Kratzzeichen und überwundene Wächter)</td></tr>
+<tr><td>Ende</td><td class="l">das erreichte Ende selbst (500 oder 300 Punkte)</td></tr>
+<tr><td>Gnade</td><td class="l">200 Punkte, wenn du den Ältesten Blassen verschonst, statt gegen ihn zu kämpfen</td></tr>
+<tr><td>Friedlicher Weg</td><td class="l">200 Punkte, wenn die Gruppe gegen keinen Blassen gekämpft hat</td></tr>
+<tr><td>Erfahrung</td><td class="l">die Erfahrung aller vier Katzen, geteilt durch 40 (Durchschnitt je Katze, geteilt durch 10)</td></tr>
+<tr><td>Katzen auf den Pfoten</td><td class="l">100 Punkte je Katze, die noch steht</td></tr>
+<tr><td>Rastbonus</td><td class="l">Belohnung für wenige Rasten (Tabelle unten)</td></tr>
+</table>
+<table>
+<tr><th class="l">Rastvorgänge im ganzen Spiel</th><th>Bonus</th></tr>
+<tr><td>0</td><td>300</td></tr>
+<tr><td>1</td><td>150</td></tr>
+<tr><td>2</td><td>50</td></tr>
+<tr><td>3 oder mehr</td><td>0</td></tr>
+</table>
+<p>Der Rastbonus ist nur ein Bonus: Wer rasten muss, rastet. Welche Wege zu welchen Punkten
+führen, verraten wir nicht; die Seite endet mit dem Hinweis, dass der Hum mehr als eine Antwort kennt. Eine Taste beendet die Seite, danach kehrt das Spiel zum Titel zurück.</p>
+</section>
+<section id="k13">
+<h1>13. Der Rat der Alten</h1>
+<ol>
+<li>Sammle früh: Jedes Moos, das du auf den ersten Ebenen findest, rettet dir später eine Katze.</li>
+<li>Der Kämpfer ist dein Schild, nicht dein einziger Schlag. Setze Deckung ein, bevor es
+brenzlig wird.</li>
+<li>Achte auf das „!“. Wer den weiten Schlag kommen sieht, hat eine Runde gewonnen.</li>
+<li>Schick nie eine Katze ohne Moos in den nächsten Kampf, am wenigsten die Heilerin.</li>
+<li>Lies die Meldungen. Der Späher warnt dich, bevor du hineinläufst.</li>
+<li>Wer blutet, verliert Kraft. Versorge eine Wunde, ehe du weitergehst.</li>
+<li>Trage das passende Stück: Das Halsband vorne, das Amulett dort, wo Gift droht.</li>
+<li>Rasten ist begrenzt. Spare die Plätze für die schweren Stellen auf.</li>
+<li>Schleichen kostet Zeit, aber keine Lebenspunkte.</li>
+<li>Du musst nicht jeden Kampf suchen. Schleichen und Echokiesel können ihn vermeiden.</li>
+</ol>
+<div class="elder">„Der Hum ruft nicht, um zu schaden. Aber er fragt, ob ihr bereit seid.“ – eine Älteste</div>
+</section>
+<section id="k14">
+<h1>14. Mitmachen: Betatest und Rückmeldung</h1>
+<p>Dies ist die erste öffentliche Fassung von The Hum Beneath. Wir suchen Menschen, die das Spiel
+ausprobieren: erfahrene Rollenspieler genauso wie solche, die noch nie einen Dungeon-Crawler
+gespielt haben. <b>Du musst das Spiel nicht durchspielen.</b> Auch Eindrücke aus der ersten
+halben Stunde helfen uns.</p>
+<ul>
+<li>Der Rückmeldebogen <b>FEEDBACK_VORLAGE.txt</b> im Ordner Docs nennt die Fragen. Antworte, auf
+was du magst.</li>
+<li>Besonders hilfreich: dein System (Emulator oder Gerät, RAM), ob der Start mit der Anleitung
+gelang, und wo du hängen geblieben bist.</li>
+<li>Bei Fehlern: Ebene und Position, die Meldung und was du vorher getan hast.</li>
+<li>Kontakt: als Issue im öffentlichen GitHub-Repository des Spiels (github.com/Jungsis-Corner/thehumbeneath) oder über www.jungsi.de.</li>
+</ul>
+<p>Speichere oft, am besten auf mehreren Plätzen, und sichere deine Spielstände, bevor du eine
+neue Fassung einspielst.</p>
+</section>
+<section id="k15">
+<h1>15. Über dieses Spiel</h1>
+<p><b>THE HUM BENEATH</b> ist ein Dungeon-Abenteuer für den Sinclair QL. Es ist ein
+Hobbyprojekt für die Gemeinschaft, die diesen Rechner noch liebt.</p>
+<p><b>Idee:</b> Jungsi<br><b>Code:</b> Claude und Jungsi<br><b>Web:</b> www.jungsi.de</p>
+<h2>Wie das Spiel entstand</h2>
+<p>Dieses Spiel wurde mit Hilfe einer KI geschrieben, aber nicht einfach schnell
+zusammengebaut. Jungsi hat die Idee, die Richtung und jede Entscheidung gegeben. Claude hat
+den Code geschrieben. Dann haben beide über viele Wochen gemeinsam getestet und
+nachgebessert: Ebenen, Kämpfe und Meldungen, vor allem im Emulator; ein früherer Stand lief
+auch am MiSTer. Gefundene Fehler wurden behoben, und die Kämpfe wurden mit einem
+Simulator abgestimmt.</p>
+<p>Das heißt nicht, dass jede denkbare Spielsituation oder jede Hardware geprüft ist. Genau
+dafür ist diese Beta da. Das Spiel entstand in Assembler für den 68008, mit einem eigenen
+Werkzeugsatz für Ebenen, Texte und Grafik. Die Welt, die Namen und die Geschichte sind eigene
+Schöpfungen. Die Begriffe „The Hum“ und „THE HUM BENEATH“ bleiben in allen Sprachen englisch.</p>
+<p style="margin-top:12mm;text-align:center"><i>Folge dem Hum.</i></p>
+</section>
+<section id="anhang">
+<h1>Anhang: Die Ebenen im Überblick</h1>
+<div class="warn"><b>Spoiler-Warnung.</b> Dieser Anhang beschreibt die Stimmung und die
+Gegner der Ebenen. Er verrät keine Lösungen, aber du entdeckst vieles lieber selbst.
+Du musst ihn nicht lesen.</div>
+<p>Jede Ebene misst 32 × 32 Felder.</p>
+<table>
+<tr><th class="l">Ebene</th><th class="l">Stimmung und Gegner</th></tr>
+<tr><td>1. Der Wurzelkeller</td><td class="l">Staubig und eng, es riecht nach alten Äpfeln. Ratten und Riesenspinnen. Hier lernst du das Spiel.</td></tr>
+<tr><td>2. Die Abflusstunnel</td><td class="l">Nass und hallend. Kanalratten, Aale, Blutegel. Überflutete Gänge machen langsam.</td></tr>
+<tr><td>3. Die alte Zisterne</td><td class="l">Riesige Steinhallen mit langem Echo. Fledermäuse, Höhlengrillen, Wasserschlangen. Lärm weckt Gegner.</td></tr>
+<tr><td>4. Der Schienentunnel</td><td class="l">Rostige Gleise, eingestürzte Decken. Füchse, Krähen, Rostkäfer.</td></tr>
+<tr><td>5. Die Glühkappenhöhlen</td><td class="l">Grünes und blaues Licht, Sporen in der Luft. Kreuzottern, Sporenmotten, Höhlenkröten.</td></tr>
+<tr><td>6. Die Knochenhallen</td><td class="l">Stille Gräber. Knochenratten, Schattenkatzen, Geistereulen. Hier gibt es die meisten Kratzzeichen.</td></tr>
+<tr><td>7. Der stille Bau</td><td class="l">Kein Licht, kein Wind, kein Laut. Hier ist Schleichen ein Teil des Spiels.</td></tr>
+<tr><td>8. Die Herzhöhle</td><td class="l">Der Hum ist körperlich spürbar. Das Ziel der Reise.</td></tr>
+</table>
+<h2>Die Enden</h2>
+<p>Es gibt drei Enden. Welches du erreichst, hängt davon ab, wie du spielst: ob du kämpfst, schonst
+oder dich bewusst entscheidest. Mehr verraten wir nicht.</p>
+<div class="elder">„Wie ihr hinabgeht, entscheidet, wie ihr zurückkommt.“ – eine Älteste</div>
+</section>
+</div>
+</body>
+</html>

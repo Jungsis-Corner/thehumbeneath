@@ -1,0 +1,98 @@
+# Level 3: The Old Cistern (STORY.md)
+# Huge stone halls, long echoes, pale light from above. Bats, cave crickets,
+# water snakes in the pools. Echo traps wake the guards, wet stone at the
+# pools is slippery. Puzzle: three valve wheels (one from level 2, two found
+# here) turn the three valves; then the cistern door opens to the stairs.
+number  3
+start   3 3 E
+wallset 3
+sprites 3
+entry   ENTRY_3
+map
+################################
+#.....##.............##........#
+#.<..................##........#
+#.....##..#..#..#..#.##........#
+#.....##.................#..#..#
+###.####.............##........#
+###.####..#..#..#..#.##........#
+###.####.~~~.........##........#
+###.####.~~~.........##..#..#..#
+###.##########.########........#
+###.##########.########........#
+###.#####...........###........#
+###.####.............##..#..#..#
+###.####...~~~~~~~...##........#
+###.####...~~~~~~~...##.########
+###........~~~~~~~...##.########
+###.####...~~~~~~~......########
+###.####...~~~~~~~...###########
+###.####...~~~~~~~...###########
+###.####.............###########
+###.#####...........############
+###.##########.#################
+###.##########.###########.....#
+#..............#.........#.....#
+#........................L.....#
+#..............#.........#.....#
+#...#...#...#..###########.....#
+#..............###########.....#
+#.~~~~.........###########.....#
+#.~~~~.........###########...>.#
+#..............###########.....#
+################################
+
+event 2 2 stairs 2 29 29
+event 6 2 message PALE_LIGHT
+# north hall: valve 1, the first mark
+event 18 1 valve
+event 16 1 mark MARK_3_2
+event 14 5 echo ECHO_TRAP
+event 9 6 slip SLIPPERY
+event 12 7 slip SLIPPERY
+event 20 8 gather FEN_MOSS 2
+# east hall: valve 2, a valve wheel
+event 29 1 valve
+event 30 13 item VALVE_WHEEL 1
+event 23 1 gather FEN_MOSS 2
+event 26 6 echo ECHO_TRAP
+# central hall
+event 10 12 slip SLIPPERY
+event 18 19 slip SLIPPERY
+event 9 19 item MARIGOLD_LEAF 1 or 12 20 or 9 15
+# west passage: the calm mark
+event 3 12 mark MARK_3_1
+# south hall: valve 3, a valve wheel
+event 13 30 valve
+event 1 30 item VALVE_WHEEL 1
+event 6 27 slip SLIPPERY
+event 14 23 gather HERB 2
+# the cistern door
+event 25 24 lock VALVE_WHEEL
+event 24 24 message CISTERN_DOOR
+event 30 22 item THISTLE_CHARM 1 or 26 22 or 30 26
+event 29 29 stairs 4 2 2
+# fresh prey (v1.5, at the end of the list: older saves stay valid)
+event 30 4 item FRESH_PREY 1 or 8 1 or 1 24
+# atmosphere (v1.11; at the end: the event flags of older saves stay right)
+event 14 19 message A3_1
+event 5 30 message A3_2
+event 10 25 message A3_3
+event 30 10 message A3_4
+event 27 1 message A3_5
+
+# enemies
+group 16 4 BAT 2 flutter or 19 5 or 16 7
+group 27 10 CAVE_CRICKET 2 guard or 27 6 or 30 8
+group 24 2 CAVE_CRICKET 1 guard or 28 1 or 25 5
+group 14 15 WATER_SNAKE 1 swim or 12 13 or 16 18
+group 16 17 WATER_SNAKE 1 swim or 12 17 or 16 13
+group 7 24 BAT 3 flutter or 10 26 or 3 23
+group 11 27 CAVE_CRICKET 2 guard or 14 26 or 14 29
+group 3 29 WATER_SNAKE 1 swim or 5 28 or 2 28
+group 24 23 CAVE_CRICKET 3 guard +BAT or 21 25 or 19 23
+group 3 13 BAT 2 flutter or 8 13 or 3 18
+
+# v1.12: more traps (BAL-05b), always last in the table
+event 6 15 rubble 1 RUBBLE or 4 15 or 14 21
+event 22 24 boards 2 BOARDS or 18 24 or 28 24

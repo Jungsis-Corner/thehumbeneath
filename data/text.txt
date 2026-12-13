@@ -1,0 +1,737 @@
+# THE HUM BENEATH - all game strings
+# One entry per line:  ID  text
+# - the build turns ID into the assembler constant T_ID (src/textid.inc)
+# - \n starts a new line, every line max. 40 characters
+#   (%s counts as 12 characters, %d as 6)
+# - ASCII only, placeholders: %s (name), %d (number), %% (percent sign)
+# - "@width n" sets a smaller line width for the entries that follow
+#   (the party panel shows 15 characters, names are at most 12)
+# - "@digits n" sets the width of %d for the entries that follow (default 6,
+#   enough for -32768); hit points, stats, XP and moss stay below 1000
+# - "@strlen n" sets the width of %s for the entries that follow (default 12,
+#   the longest cat name); enemy names may have 16 characters
+
+# --- System ---
+TITLE           THE HUM BENEATH
+PRESS_ESC       Press ESC to quit.
+TITLE_LINE      A low sound beneath the moor.
+
+# --- Title and main menu ---
+MM_NEW          NEW GAME
+MM_LOAD         LOAD GAME
+MM_LANG         LANGUAGE: ENGLISH
+MM_QUIT         QUIT
+MM_BEGIN        BEGIN
+NAME_CATS       Name your cats.
+NAME_PICK       Name your cats (right: change).
+NAME_LINE       %s (%s)
+NAME_HELP1      Type, or up/down and right.
+NAME_HELP2      Left deletes, ENTER is done.
+PRESS_KEY       Press a key.
+INTRO           The Hum began with the thaw.\n\nOnly the young could hear it,\na low sound beneath the moor,\nlike a heartbeat in the dark.\n\nThe elders spoke of the Deepwardens,\nwho walked below the earth\nand never came home.\n\nTonight, four cats slip past\nthe camp border.\n\nThe cellar door is open.
+INTRO_END       Follow the Hum.
+
+# --- Game over and progress ---
+ALL_FALLEN      All four have fallen.
+@digits 3
+PROGRESS        You came %d%% of the way:
+@digits 2
+PROG_DEPTH      Depth: %d of %d levels
+PROG_STORY      Marks %d/%d, guardians overcome %d/%d
+@digits 3
+PROG_EXPLORED   Explored: %d%% of the caves
+@digits 2
+SUM_TITLE       LEVEL %d - YOUR TRAIL
+@digits 3
+SUM_EXPLORED    Explored: %d%%
+@digits 2
+SUM_MARKS       Scratch-Marks: %d of %d
+SUM_GUARDS      Guardians overcome: %d of %d
+SUM_FOES        Foes beaten: %d of %d
+SUM_DONE        Every trace here has been found.
+SUM_MORE        There is more to find here.
+SUM_KEY         Press a key
+@digits 3
+RESULT_TITLE    YOUR JOURNEY
+RESULT_PCT      Journey complete: %d%%
+@digits 1
+RESULT_CATS     Cats standing: %d of %d
+RESULT_REST       Rests taken: %d
+@digits 4
+RESULT_POINTS   POINTS: %d
+PB_JOURNEY      Journey: +%d
+PB_ENDING       Ending: +%d
+PB_MERCY        Mercy: +%d
+PB_PEACE        Peaceful way: +%d
+PB_XP           Experience: +%d
+PB_CATS         Cats standing: +%d
+PB_REST         Rest bonus: +%d
+RESULT_HINT     The Hum has more than one answer.
+@digits 6
+
+# --- Game menu (ESC), saving ---
+GM_CONTINUE     CONTINUE
+GM_SAVE         SAVE GAME
+GM_LOAD         LOAD GAME
+GM_SOUND_ON     SOUND: ON
+GM_SOUND_OFF    SOUND: OFF
+GM_AS_LEVEL     AUTOSAVE: LEVEL
+GM_AS_FIGHT     AUTOSAVE: FIGHTS
+GM_AS_STEPS     AUTOSAVE: 100 STEPS
+GM_AS_OFF       AUTOSAVE: OFF
+GM_QUIT         QUIT
+@digits 1
+SLOT_USED       Slot %d: level %d, %d%% done
+SLOT_EMPTY      Slot %d: empty
+SLOT_AUTO       Auto %d: level %d, %d%% done
+SLOT_NOAUTO     Auto %d: empty
+AUTOSAVED       (The game was saved: Auto %d.)
+@digits 6
+SAVED           Save complete.
+SAVE_FAILED     The game could not be saved.
+NO_SAVE         No save found.
+LOADED          Game loaded.
+LOAD_FAILED     The save is damaged.
+QUIT_ASK        Quit the game?
+YES             Yes
+NO              No
+DOWN_FALLEN     Not all cats can fight. Go down anyway?
+NO_LEVEL        Level file %d is missing.
+NO_WALLS        Wall set %d is missing.
+NO_SPRITES      Sprite set %d is missing.
+
+# --- Party (names are placeholders, see STORY.md) ---
+PARTY_LEAD      %s leads the way.
+BLEEDING        %s is bleeding!
+@digits 2
+RUBBLE_HIT      Rockfall: %s loses %d HP.
+BOARD_HIT       Broken board: %s loses %d HP.
+FALL_HIT        Fall: %s loses %d HP.
+@digits 6
+FALLS           %s falls.
+GAME_OVER       Game over.
+
+# --- Enemies (messages with enemy names: %s up to 16 characters) ---
+@strlen 16
+SOMETHING_MOVES Something moves ahead.
+ATTACKS         %s attacks!
+GROUP_ATTACKS   %d %s attack!
+GROUP_ATTACKS_MIX %d %s,\n1 %s attack!
+MISSES          %s misses.
+HIT_FOR         %s is hit for %d.
+POISONED        %s is poisoned.
+DEFENDS         %s keeps guard.
+HINT_GUARD      Guard: half damage, +3 defence, no new\nwounds until its next turn.\nWounds it has stay. The fighter draws\nattacks and shields the others.
+VICTORY         Victory!
+FLEES           The party flees.
+CANNOT_FLEE     You cannot flee.
+FLEE_FAILS      The party cannot get away.
+WINDS_UP        %s winds up a blow!
+SCREECHES       %s screeches shrilly!
+FULL_FORCE      %s hits with full force!
+@digits 1
+SPOTTED         %s spots something:\n%d %s ahead!
+SPOTTED_MIX     %s spots something:\n%d %s,\n1 %s ahead!
+@digits 6
+@strlen 12
+PROTECTS        %s shields the others.
+SCRATCH_STOPS   The scratches stop bleeding.
+GAIN_XP         The party gains %d XP.
+RISES           %s rises to %s.\nStronger: +3 HP, +1 Attack!
+SNEAK_ON        You move softly now. Slow, but silent.
+SNEAK_OFF       You walk normally again.
+SOFT            You step softly. Nothing stirs.
+PALE_HEARS      A pale shape lifts its head.\nIt heard you!
+PALE_MEET       A pale shape turns its head.\nIt has no eyes.\nIt listens.\nIt does not attack.\n"You are... warm."\n"Are you... ours?"
+PALE_PASS       The pale shape steps back into the dark.
+ELDER_MEET      The Elder Pale rises.\n"We were once like you."\n"The Hum kept us. It did not let go."
+ELDER_ANGRY     The Elder Pale rises.\n"You hurt my children."\n"Then you are not ours."
+ELDER_SPARE     The Elder Pale lowers its head.\n"Take the Heart Stone.\n End what we could not."
+FIGHT           Fight
+FIGHT_ON        So be it. The party attacks!
+HUM_WARN        The Hum swells. The ground trembles.
+HUM_PULSE       The Hum pulses! The party staggers.
+HUM_STUN        The Hum pulses! Nobody can move.
+ECHO_BLOW       %s echoes your last blow!
+ECHO_WAIT       %s copies you and waits.
+KEEPER_MEET     The Hum stops.\nFor one breath, the world is silent.\nThen something vast opens its eyes.\nTHE HOLLOW-KEEPER\nBound here. Bound by the Deepwardens.
+USE_STONE       Use the Heart Stone
+LAY_DOWN        Lay down at the Heart
+END_A_TITLE     THE RELEASE
+END_B_TITLE     THE SILENCE
+END_C_TITLE     THE STAY
+END_A           You press the Heart Stone to the rock.\nThe chains were never iron.\nThey were fear, and waiting.\nThe Keeper breathes out. At last.\nThe Hum fades, like a call answered.\nAbove, the moor is quiet.\nThe Pale Ones follow you to the surface.\nThey feel the sun for the first time.\nThe Emberfen gather at the cellar door.\nSome turn away.\nSome step forward.
+END_B           The Keeper falls. The Hum stops.\nIt was never a voice, only a call.\nNow nobody is left to answer it.\nThe tunnels fall silent.\nThe Pale Ones stand in the dark\nand no one tells them what to do.\nYou return alone.\nThe clan celebrates.\nBut at night,\nyou still listen.
+END_C           You lay down at the Heart.\nThe Keeper's chains fall away.\nNothing holds you. You choose to stay,\nso the Hum is not alone.\nThe Hum welcomes you.\nIt no longer calls for help.\nSomewhere above,\na new kit hears it for the first time.
+THE_END         THE END
+PASS            Pass
+SPARE           Spare
+
+# --- Items (messages with item names: %s up to 16 characters) ---
+@strlen 16
+@digits 2
+FOUND           Found: %s x%d.
+PACK_FULL       The pack is full.
+PACK_DROPPED    Pack full, room for a key item:\n%s discarded.
+MOSS_FULL       Nobody can carry more moss.
+MOSS_LEFT       Left here: %d moss. The cats are full.
+ITEM_LEFT       Left here: %d. The pack is full.
+UNLOCKS         The %s opens the lock\nand stays in it.
+TAKES_OFF       Removed: %s.
+@digits 6
+@strlen 12
+# cat name (12) + item name (16): at most 12+11+16+1 = 40 characters
+WEARS           %s wears the %s.
+REVIVE          The Starfolk lift %s up again.
+HEALED          %s feels better.
+CANNOT_HELP     %s cannot be helped.
+WRAPPED         The wrap holds the bleeding.
+NO_BLEED        %s is not bleeding.
+CALM            %s is calm again.
+AFRAID          %s is afraid!
+FROZEN          %s freezes and misses a turn.
+HINT_FEAR       Fear: The cat may lose its turn.\nPoppy Seeds can help.
+POUNCES         %s pounces: a hard blow!
+POUNCE_USED     Already pounced in this fight.
+HINT_POUNCE     Pounce: once per fight. A hard blow\nthat almost always hits. Front row only.
+HINT_ECHO       Echo Shades mirror your blows.\nA pounce could hurt your own cats!
+HINT_SNEAK      Tip: sneak (S) and calm Pale Ones\nlet you pass in peace.
+WARN            %s: Careful! Danger ahead.
+WARN_RIGHT      %s: Careful!\nDanger to the right.
+WARN_BEHIND     %s: Careful!\nDanger behind us.
+WARN_LEFT       %s: Careful!\nDanger to the left.
+PEBBLE          The pebble clatters far away.\nThe hunters turn to the sound.
+PEBBLE_NONE     No hunters near: the pebble is kept.
+NO_ROOM         %s needs room: front row only.
+NOT_NOW         Not now.
+NO_GEAR         Nothing to wear.
+NOTHING         The pack is empty.
+STALE_SICK      The prey was bad.
+
+# --- Healing and skills ---
+MOSS_PACK       %s uses a Moss Pack.
+PRESSES_MOSS    %s presses moss to the wound.
+BLEED_STOPS     The bleeding stops.
+BLEEDS_BADLY    %s bleeds badly!
+BLEED_SLOWS     The bleeding slows.
+NO_MOSS         No moss left.
+MOSS_WEAK       The moss is too weak for this wound.
+NEED_DEEP       Deep wound: needs fen or glowcap moss.
+POISON_STAYS    Still poisoned: herbs or glowcap help.
+PRESS_HOLD      %s presses on the wound.\nIt bleeds less until the fight ends.
+HERB_CHEW       %s chews the herb.
+POISON_FADES    The poison fades.
+NO_HERB         No herbs left.
+CHARM_ON        The Starfolk watch over you.\nHalf damage for 3 rounds.
+CHARM_USED      The Starfolk are silent now.
+GAP_ON          %s spots a gap in its guard!\nEnemy defence -2 for 4 rounds.
+GAP_USED        There is no gap left to find.
+GAP_NONE        There is no gap to find here.
+LEARNS_POUNCE   %s has learned to pounce!
+LEARNS_GAP      %s can now find a gap!
+FX_HERB         The healer chews herbs to cure poison.
+FX_MARIGOLD     Heals 5 HP.
+FX_COBWEB       Holds back bleeding in a fight and for\n10 steps. Heals nothing, not poison.
+FX_POPPY        Calms a frightened cat.
+FX_FRESH        Heals 4 HP.
+FX_STALE        Heals 2 HP, may poison.
+FX_COLLAR       Wear it: defence +1.
+FX_THISTLE      Wear it: no poison.
+FX_FEATHER      Wear it: rise again after a fall,\nonce on each level.
+FX_LANTERN      Wear it: shows traps up to 3 cells\naway and reveals hidden ways.
+FX_PEBBLE       Throw it: hunters lose interest.\nNot in a fight.
+FX_TOTEM        Key to the Elder's hall. Just carry\nit: nothing to use or wear.
+GATHERS_MOSS    %s gathers moss.
+FINDS_HERBS     %s finds herbs.
+NOTICES_HERBS   %s smells herbs here.
+NOTICES_MOSS    %s sees moss to gather here.
+SECRET_OPENS    In the shard's light a loose stone\nshows. %s presses it: the wall\nslides aside.
+FINDS_NOTHING   %s finds nothing here.
+CATCHES         %s catches prey!
+TOO_SOON        The prey is wary. Not yet.
+NO_NEED         %s does not need it.
+NOT_ABLE        %s is in no state for that.
+
+# --- Level 1: The Root Cellar ---
+NOT_YET         Rubble blocks the way down.
+
+# --- Level 2: The Drain Tunnels ---
+WATER_COLD      Cold water reaches your bellies.\nEvery step comes slowly.\nEnemies move once more per step.
+
+# --- Level 3: The Old Cistern ---
+VALVE_EMPTY     A valve socket. Its wheel is missing.\nThe tunnels above had wheels too.
+VALVE_TURN      You fit a Valve Wheel and turn it.
+VALVE_DONE      This valve is open.
+CISTERN_OPEN    The last wheel turns.\nA grinding sound echoes in the distance.
+CISTERN_OPENED  The heavy iron door stands open.\nThe three valves have opened it.
+HANDCAR_GO      You pull the lever. The handcar rolls!
+HANDCAR_NO      An old handcar. Its lever is missing.
+HANDCAR_ASK     A handcar. Ride it?
+SINKHOLE        The ground gives way! Green light\nswirls around you. When it fades,\nyou lie in another cave.
+REST            The glowing pool soothes every wound.
+REST_UP         %s stands up again.
+@digits 1
+REST_ASK        Rest here? (%d left)
+@digits 6
+REST_SPENT      Nothing here can heal you now.
+COLLAPSE        The floor breaks under you! The Hum\nswells and everything goes dark.\nYou wake in another hall.
+SHADOW          %s strikes only a shadow.
+GETS_UP         %s gets up again!
+GETS_BACK       %s gets back up, weak.
+GETS_TIRED      %s gets back up, worn out.
+CALLS           %s calls on the Starfolk.
+STARLIGHT       %s stands up in the starlight.
+WAKE_HEALER     The Starfolk wake %s.
+NEED_MOSS2      That takes two moss.
+DOOR_VALVES     The door does not move. Valves hold it.
+
+# --- Traps ---
+TRAP_GLASS      Broken glass cuts into a paw.
+TRAP_THORNS     Thorns tear at the fur.
+
+@width 12
+RANK_KIT        Kit
+RANK_POUNCE     Pounce
+RANK_FENWALKER  Fenwalker
+RANK_EMBERGUARD Emberguard
+RANK_DEEPWALKER Deepwalker
+RANK_HEARTWALKER Heartwalker
+STATUS_OK       Unhurt
+STATUS_SCRATCH  Scratch
+STATUS_GASH     Gash
+STATUS_DEEP     Deep Wound
+STATUS_FALLEN   Fallen
+STATUS_POISON   Poisoned
+STATUS_AFRAID   Afraid
+STATUS_WORN     Worn
+NAME_ASHCLAW    Ashclaw
+NAME_MOSSFERN   Mossfern
+NAME_QUICKWHISKER Quickwhisker
+NAME_SEDGEPELT  Sedgepelt
+
+# --- Item names, at most 16 characters ---
+@width 16
+IT_FEN_MOSS     Fen Moss
+IT_DRY_MOSS     Dry Moss
+IT_GLOW_MOSS    Glowcap Moss
+IT_HERB         Herb
+IT_MARIGOLD     Marigold Leaf
+IT_COBWEB       Cobweb Wrap
+IT_POPPY        Poppy Seed
+IT_FRESH_PREY   Fresh Prey
+IT_STALE_PREY   Stale Prey
+IT_COLLAR       Bramble Collar
+IT_THISTLE      Thistle Charm
+IT_FEATHER      Starfolk Feather
+IT_LANTERN      Lantern Shard
+IT_PEBBLE       Echo Pebble
+IT_CELLAR_KEY   Cellar Key
+IT_VALVE        Valve Wheel
+IT_LEVER        Handcar Lever
+IT_TOTEM        Pale Totem
+IT_HEART_STONE  Heart Stone
+IT_RUSTY_KEY    Rusty Key
+
+# --- Enemy names (singular, plural), at most 16 characters ---
+@width 16
+EN_RAT          Rat
+EN_RATS         Rats
+EN_SPIDER       Giant Spider
+EN_SPIDERS      Giant Spiders
+EN_WHISKERLESS  Old Whiskerless
+EN_SEWER_RAT    Sewer Rat
+EN_SEWER_RATS   Sewer Rats
+EN_EEL          Eel
+EN_EELS         Eels
+EN_LEECH        Leech
+EN_LEECHES      Leeches
+EN_GATE_RAT     The Gate Rat
+EN_BAT          Bat
+EN_BATS         Bats
+EN_CRICKET      Cave Cricket
+EN_CRICKETS     Cave Crickets
+EN_SNAKE        Water Snake
+EN_SNAKES       Water Snakes
+EN_FOX          Fox
+EN_FOXES        Foxes
+EN_CROW         Crow
+EN_CROWS        Crows
+EN_BEETLE       Rust Beetle
+EN_BEETLES      Rust Beetles
+EN_VIXEN        Vixen Redbrush
+EN_ADDER        Adder
+EN_ADDERS       Adders
+EN_MOTH         Spore Moth
+EN_MOTHS        Spore Moths
+EN_TOAD         Cave Toad
+EN_TOADS        Cave Toads
+EN_BONE_RAT     Bone Rat
+EN_BONE_RATS    Bone Rats
+EN_SHADE_CAT    Shade Cat
+EN_SHADE_CATS   Shade Cats
+EN_OWL          Wraith Owl
+EN_OWLS         Wraith Owls
+EN_PALE         Pale One
+EN_PALES        Pale Ones
+EN_WARREN_RAT   Warren Rat
+EN_WARREN_RATS  Warren Rats
+EN_BADGER       Stalker Badger
+EN_BADGERS      Stalker Badgers
+EN_ELDER        Elder Pale
+EN_ECHO         Echo Shade
+EN_ECHOS        Echo Shades
+EN_KEEPER       Hollow-Keeper
+EN_MIREBELLY    Mother Mirebelly
+EN_HUSK         Husk
+EN_HUSKS        Husks
+EN_THROB_MOTH   Throb Moth
+EN_THROB_MOTHS  Throb Moths
+
+# --- Party panel ---
+@width 15
+@digits 3
+ROLE_FIGHTER    Fighter
+ROLE_HEALER     Healer
+ROLE_SCOUT      Scout
+ROLE_HUNTER     Hunter
+PANEL_HP        HP %d/%d
+COMPASS_N       Facing North
+COMPASS_E       Facing East
+COMPASS_S       Facing South
+COMPASS_W       Facing West
+SNEAK_N         Sneaking North
+SNEAK_E         Sneaking East
+SNEAK_S         Sneaking South
+SNEAK_W         Sneaking West
+
+# --- Status next to the role in the panel ---
+@width 7
+PSTAT_SCRATCH   Scratch
+PSTAT_GASH      Gash
+PSTAT_DEEP      Deep
+PSTAT_FALLEN    Fallen
+PSTAT_POISON    Poison
+PSTAT_AFRAID    Afraid
+PSTAT_WORN      Worn
+
+# --- Combat menu and enemy line (4 px font) ---
+@width 15
+CMB_ATTACK      Attack
+CMB_DEFEND      Defend
+CMB_ITEM        Item
+CMB_SKILL       Skill
+SK_MOSS_PACK    Moss Pack
+SK_PRESS        Press and Hold
+SK_HERB         Herb Chew
+SK_CHARM        Starfolk Charm
+SK_GATHER       Gather
+SK_APPLY        Apply Moss
+SK_POUNCE       Pounce
+SK_TRACK        Track Prey
+SK_CALL         Starfolk Call
+SK_GAP          Find the Gap
+@width 18
+SK_POUNCE_USED  Pounce (used)
+@width 15
+CMB_FLEE        Flee
+CMB_MARK        >
+MENU_PARTY      Party
+MENU_PACK       Pack
+MENU_GAME       Game
+MENU_ITEM       Item
+MENU_EQUIP      Equip
+MENU_SKILL      Skill
+MENU_REMOVE     (take off)
+MENU_WHO        On whom?
+@width 40
+@strlen 16
+@digits 1
+CMB_FOES        %d %s
+CMB_LEAD        + 1 %s
+@digits 2
+CMB_STATS       Atk %d  Def %d
+@digits 1
+ABL_NONE        No tricks
+ABL_BLEED       Bleeds
+ABL_POISON      Poison
+ABL_REVIVE      Rises again
+ABL_SHADOW      Illusions
+ABL_PALE        Calm, may pass
+ABL_ELDER       Fight or spare
+ABL_ECHO        Mirrors hits
+ABL_KEEPER      The Keeper
+ABL_FEAR        Causes fear
+@digits 2
+MENU_COUNT      %s x%d
+@digits 6
+@strlen 12
+
+# --- Pack page (key I, 4 px font) ---
+@width 40
+@digits 2
+PACK_TITLE      The pack - I closes
+PACK_USED       (%d of %d)
+PACK_MOSS       Moss: %d fen  %d dry  %d glow
+PACK_NOMOSS     Moss: none
+WORN            Worn:
+WORN_NONE       Worn: nothing
+# cat name (12) + item name (16): at most 12+2+16 = 30 characters
+WORN_BY         %s: %s
+@digits 6
+
+# --- Party sheet (key C, 4 px font) ---
+@width 40
+@digits 3
+SHEET_TITLE     The party - C closes
+SHEET_NAME      %s, %s, %s
+SHEET_HP        HP %d/%d  XP %d/%d  %s
+SHEET_HP_MAX    HP %d/%d  XP %d  %s
+SHEET_STATS     Att %d  Def %d  Spd %d  Scent %d
+SHEET_MOSS      Moss: %d fen %d dry %d glow, max %d
+
+# --- Help page (key H, 4 px font): HELP_1 .. HELP_12 (and HELP_4B) in this order ---
+@width 40
+HELP_TITLE      The keys - H: skills
+VERSION         v1.12-beta2
+HELP_1          Up/Down     step forward / back
+HELP_2          Left/Right  turn
+HELP_3          SHIFT+Left/Right  step aside
+HELP_4          SPACE       menu: pack, cats, game
+HELP_4B         Each cat: Item, Equip, Skill
+HELP_5          I  pack     C  cats     M  map
+HELP_6          S  sneak on/off   H  this page
+HELP_7          ESC         save, load, sound, quit
+HELP_8          Menus: Up/Down choose, SPACE or
+HELP_9          ENTER take it, Left or ESC back.
+HELP_10         Joystick: move, FIRE = SPACE.
+HELP_11         Heal: Item (Marigold Leaf, Fresh Prey)
+HELP_12         or Moss Pack (healer, Skill).
+HELP2_TITLE     Skills - H closes
+SKH_1           Defend (all): half damage,
+SKH_2           no wounds. Fighter: draws attacks.
+SKH_3           HEALER (Gather: at moss and herb spots)
+SKH_4           Moss Pack, Press and Hold, Herb Chew,
+SKH_5           Starfolk Charm: half damage, 3 rounds
+SKH_6           Starfolk Call: the fallen, 2 moss
+SKH_7           SCOUT: Find the Gap (from Fenwalker):
+SKH_8           defence -2, 4 rounds, once a fight
+SKH_9           HUNTER
+SKH_10          Pounce (from Pounce rank): once a fight,
+SKH_11          strong, front row. Echo Shade copies it
+SKH_12          Track Prey (no fight): Scent helps
+SKH_13          Moss Pack: +3 HP; deep wound: fen/glow;
+SKH_14          poison: glow. Apply Moss: scratch only.
+SKH_15          Panel: Gash+ = more than one state
+
+# --- Debug line under the compass (DEBUG builds only; the panel
+#     cuts it off after 15 characters) ---
+@width 40
+@digits 6
+DEBUG_POS       X%d Y%d %dF
+
+# --- Navigation ---
+STEP            You step forward.
+BLOCKED         A wall blocks the way.
+TURN_LEFT       You turn left.
+TURN_RIGHT      You turn right.
+STEP_BACK       You step back.
+STEP_SIDE       You step aside.
+CREEP           You creep on, without a sound.
+DOOR_BLOCKS     A door blocks the way.
+DOOR_LOCKED     The door is locked.
+DOOR_OPENS      The door creaks open.
+STAIRS_DOWN     You go down the stairs.
+STAIRS_UP       You climb up the stairs.
+DRIPPING        You hear dripping water.
+
+# --- Level entry ---
+
+# --- Scratch-Marks, level 1 ---
+MARK_SEEN       Scratch-Marks are carved here:
+TEST_MARK       A TEST MARK\nTWO LINES
+
+# =====================================================================
+# Texts of single levels: the game loads only the block of the level it
+# is on ("@level N"). Texts the code uses itself stay global above.
+# =====================================================================
+
+@level 1
+@width 40
+@digits 6
+@strlen 12
+# --- The Root Cellar ---
+ENTRY_1         Dust and old apples.
+A1_1            Something scurries behind the crates.
+A1_2            Dust tickles your noses.
+A1_3            A spider thread brushes an ear.
+MARK_1_1        WE WENT DOWN\nWE WERE NOT AFRAID
+MARK_1_2        The cellar is only the first step.
+EXIT_1          The camp is behind you. Follow the Hum.
+TUT_1           Cursor keys walk and turn the party.
+TUT_2           SPACE: menu. I: pack. C: cats. M: map.
+TUT_3           ESC: save, load, quit. H: all keys.
+APPLES          Crates of old apples line the walls.
+APPLE_RACKS     Old apples rot on wooden racks.
+WEBS            Cobwebs cling to your fur.
+RAT_SMELL       The air smells of rats.
+BOARDS          A board breaks under your paws!
+
+@level 2
+@width 40
+@digits 6
+@strlen 12
+# --- The Drain Tunnels ---
+ENTRY_2         Dark water runs through the tunnels.
+A2_1            It smells of silt and rust.
+A2_2            A drop lands on a nose.
+A2_3            Somewhere, something splashes.
+MARK_2_1        FOLLOW THE WATER\nIT KNOWS THE WAY
+MARK_2_2        The gate rat guards what we left behind.
+ECHOES          Every sound comes back twice.
+MOSS_WALLS      Green moss grows on the wet walls.
+GRATE           A broken grate bites into a paw.
+SLUICE          A rusted sluice gate. Something waits.
+DRIP_TUNNEL     Water drips from the ceiling.
+IRON_MUD        Something made of iron lies in the mud.
+
+@level 3
+@width 40
+@digits 6
+@strlen 12
+# --- The Old Cistern ---
+ENTRY_3         Every sound echoes for a long time.
+A3_1            A mew would come back many times.\nBetter to stay quiet.
+A3_2            The black water lies perfectly still.
+A3_3            Something leathery rustles up high.
+A3_4            The stone is cold under your paws.
+A3_5            A cricket's chirp stops short.
+MARK_3_1        THE HUM IS CALM HERE\nWE SLEPT WELL
+MARK_3_2        Three wheels. Three turns. Do not rush.
+PALE_LIGHT      Pale light falls from far above.
+ECHO_TRAP       A claw clicks on stone.\nSomething wakes.
+SLIPPERY        The wet stone is slippery. You slide!
+CISTERN_DOOR    A heavy iron door blocks the way.
+MOSS_CORNER     Moss grows thick in this corner.
+
+@level 4
+@width 40
+@digits 6
+@strlen 12
+# --- The Rail Tunnel ---
+ENTRY_4         Rusted rails vanish into the dark.
+A4_1            Your whiskers feel a draught.
+A4_2            A black feather lies in the gravel.
+A4_3            The beams creak. Ears go flat.
+MARK_4_1        THE ROOF FELL IN\nWE LOST FOUR
+MARK_4_2        Fox claims the tunnel now.\nPerhaps we should have stayed.
+RUBBLE          Stones crash down from the roof!
+GLASS           Broken glass cuts deep.
+LANTERN         An old lantern hangs here, long dark.
+RAILS           Rusted rails run off into the dark.
+SHAFT           Cold air flows from a shaft.
+FOX_DEN         The smell of fox is strong here.
+TRACK_END       The track ends at a heap of stones.
+VIXEN_WAITS     Vixen Redbrush blocks the way down.\nOnce you fight her, there is no way\nback: gather your strength first.
+DEN_MOSS        Soft moss lines a corner of the den.
+
+@level 5
+@width 40
+@digits 6
+@strlen 12
+# --- The Glowcap Caverns ---
+ENTRY_5         Soft light glows on the walls.
+A5_1            Spores glitter on your fur.
+A5_2            It smells sweet. Too sweet.
+A5_3            A croak, deep and very close.
+MIREBELLY_WAITS Mother Mirebelly blocks the stairs.\nOnce you fight her, there is no way\nback: gather your strength first.
+MARK_5_1        THE LIGHT HEALS\nTHE LIGHT FEEDS\nWE STAYED TOO LONG
+MARK_5_2        The glowing moss mends any wound.\nTake it. Carry it.
+SPORES          Spores drift down from glowing caps.
+POOL            A pool glows softly in the dark.
+GLOW_ROCK       Green light pulses in the rock.
+TOAD_CAVE       Something big breathes in the dark.
+DEEP_CAVE       The cave reaches far into the rock.
+
+@level 6
+@width 40
+@digits 6
+@strlen 12
+# --- The Bone Halls ---
+ENTRY_6         The walls are lined with bones.
+A6_1            The fur on your necks stands up.
+A6_2            Old claw marks on a pillar.
+A6_3            A shadow that belongs to no cat.
+MARK_6_1        HERE WE LAID THEM DOWN\nTHE HUM TOOK THEIR NAMES
+MARK_6_2        We could not leave.\nWe could not stop listening.
+MARK_6_3        Our kits were born deaf to the sun.
+SPIKES          Sharp bones stand up in a pit!
+NICHES          Small skulls rest in rows of niches.
+CARVED          Carved cats watch you from the walls.
+CRYPT           A burial chamber. The air is still.
+LOWER_HALL      You enter an even older hall.
+WINGS           Soft wings beat somewhere above.
+MARK_6_4        WE CARVED THEIR FACES\nSO THE STONE REMEMBERS
+MARK_6_5        The young ones no longer ask\nwhat the sky looks like.
+MARK_6_6        THE OLDEST SAY THE HUM CALLS\nTHE YOUNGEST SAY IT SINGS
+MARK_6_7        Lay me facing up.\nI want to remember the way home.
+EMPTY_NICHE     One niche is empty.\nIts sign is scratched out.\nCold air seeps from behind it.
+CHAMBER         A small chamber. A bed of stone,\nfacing up.
+MARK_6_8        SHE TURNED HER FACE TO THE SKY\nSO WE TOOK HER NAME
+MARK_6_9        I gathered for the way up.\nTake it. Go where I could not.
+DUST            Thick dust. Nothing walked here\nfor a long time.
+
+@level 7
+@width 40
+@digits 6
+@strlen 12
+# --- The Silent Warren ---
+ENTRY_7         Nothing moves. Nothing sounds.
+A7_1            Old nest grass. The scent is cold.
+A7_2            You hear your own breathing.
+A7_3            Soft earth. Many paws dug here.
+MARK_7_1        THEY HAVE NO EYES\nTHEY HAVE NO FEAR\nWE ARE THEIR FATHERS
+MARK_7_2        Do not run. Do not shout.\nThey hear everything.
+MARK_7_3        We did this.\nWe stayed too long.
+QUIET           Every sound carries far down here.
+SNEAK_HINT      S: sneak. Pale Ones stay calm, you may\npass in peace. Other enemies move\ntwice as often.
+BONES_NOISE     Dry bones crack under your paws!
+GRAVEL          Loose stones clatter away!
+NESTS           Empty nests. Old fur in the straw.
+BADGER_DEN      A musky smell. Deep claw marks.
+ELDER_HALL      A great hall. Something breathes.
+TOTEM_NICHE     A carved niche. Something lay here.
+
+@level 8
+@width 40
+@digits 6
+@strlen 12
+# --- The Heart Hollow ---
+ENTRY_8         The Hum is in your bones.
+A8_1            Your whiskers tremble with the beat.
+A8_2            The Hum sounds almost like a purr.
+A8_3            The light swells, then fades.
+MARK_8_1        WE BOUND IT TO KEEP THE HUM\nTHE HUM BOUND US TO KEEP IT
+MARK_8_2        If you read this, you came\nfurther than we dared to go back.
+MARK_8_3        THE HUM IS NOT A VOICE\nIT IS A CALL FOR HELP
+MARK_8_4        Something below is asking\nto be let go.
+HOLLOW          The cavern has no end. The light pulses.
+GARDEN          Moss grows everywhere, soft and deep.
+HEART           Ahead, the Heart beats in the rock.
+SHADES          Shapes move like your own shadows.
+GARDEN_REST     The soft moss heals every wound.
+
+@level 0
+@width 40
+@digits 6
+@strlen 12
+# --- test level 0 ---
+ENTRY_TEST      A cold test cellar. Walls, nothing else.
+
+@level 9
+@width 40
+@digits 6
+@strlen 12
+# --- test level 9 ---
+ENTRY_TEST2     Wet stone. Water runs somewhere.
+
+@global

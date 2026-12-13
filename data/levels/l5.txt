@@ -1,0 +1,118 @@
+# Level 5: The Glowcap Caverns (STORY.md)
+# Soft green and blue light, spores in the air. Adders in the rock, Spore
+# Moths in the fungus grove, Cave Toads in the big cave on the way down.
+# Spores poison now and then. The cracked ledge in the middle has
+# sinkholes: they drop the party into the deep cave below (a painful
+# shortcut past the toads). The glowing pool in the north-east is a safe
+# resting spot: every cat is healed there. Glowcap Moss grows at the pool,
+# in the deep cave and in the toad cave.
+number  5
+start   3 2 E
+wallset 5
+sprites 5
+entry   ENTRY_5
+map
+################################
+#....##......####.......########
+#.<..##.......##.........#######
+#.........##.......##....#######
+#....##..####.......#.~~..######
+##.####...##...###....~~..######
+##.#####......####.#......######
+##.##########.######..##########
+##.##########.##################
+#...#########.##################
+#....########.......############
+#.##..#####...........##########
+#.....#####.....#.......#.....##
+##.#..######.........##.......##
+##...#######..#....###.........#
+###.#############.####.....#...#
+###.##################.......###
+#......################..#######
+#..#...#################.#######
+#......#################.#######
+####.###################.#######
+####.########......#####.#######
+####.#######........####.#######
+####.#######..#.....####.#######
+####.#######.............#######
+####.########......####.......##
+####.##########.#######.......##
+####.##########.#######...##..##
+####............#######.......##
+#######################.....#.##
+#######################.......>#
+################################
+
+event 2 2 stairs 4 29 29
+# the fungus grove
+event 11 2 message GLOW_ROCK
+event 8 5 spores SPORES or 8 1 or 5 3
+event 11 6 spores SPORES or 13 8 or 8 4
+event 14 4 spores SPORES or 12 2 or 12 6
+event 16 3 spores SPORES or 14 5 or 19 4
+event 12 1 item HERB 2 or 13 4 or 15 3
+# the glowing pool: the resting spot
+event 19 5 message POOL
+event 21 5 rest
+event 25 5 mark MARK_5_1
+event 24 4 gather GLOWCAP_MOSS 2
+event 21 7 item COBWEB_WRAP 1 or 21 2 or 18 5
+# the west caverns and the adder nest
+event 2 9 item GLOWCAP_MOSS 1 or 4 12 or 2 5
+event 2 12 spores SPORES or 1 9 or 5 11
+event 1 18 item THISTLE_CHARM 1 or 3 16 or 5 19
+event 5 28 item FRESH_PREY 1 or 4 24 or 9 28
+# the cracked ledge: sinkholes into the deep cave
+event 14 13 sinkhole 14 21
+event 19 13 sinkhole 18 23
+# the deep cave
+event 15 26 message DEEP_CAVE
+event 14 22 mark MARK_5_2
+event 17 22 gather GLOWCAP_MOSS 2
+event 16 24 spores SPORES or 18 21 or 20 24
+# the toad cave
+event 22 12 message TOAD_CAVE
+event 24 17 message TOAD_CAVE
+event 29 12 gather GLOWCAP_MOSS 2
+event 29 14 item MARIGOLD_LEAF 1 or 24 14 or 26 16
+# the way down
+event 27 29 item STALE_PREY 1 or 27 28 or 26 30
+# (the stairs moved from 29,29 into the corner in v1.6: on 29,29 they
+# stood in the way, the only short way east led over them)
+event 30 30 stairs 6 2 2
+# Mother Mirebelly guards the stairs (v1.6): warnings on both cells next
+# to her (at the end of the list: older saves stay valid)
+event 28 30 message MIREBELLY_WAITS
+event 29 29 message MIREBELLY_WAITS
+# atmosphere (v1.11; at the end: the event flags of older saves stay right)
+event 14 10 message A5_1
+event 1 17 message A5_2
+event 24 23 message A5_3
+
+# enemies
+group 8 2 ADDER 1 guard or 9 5 or 11 1
+group 13 3 SPORE_MOTH 2 flutter or 10 2 or 16 2
+group 22 2 SPORE_MOTH 1 flutter or 18 3 or 21 6
+group 3 12 ADDER 3 hunt +SPORE_MOTH or 3 10 or 3 15
+group 4 18 ADDER 1 guard or 2 18 or 4 22
+group 16 11 SPORE_MOTH 2 flutter or 12 11 or 18 14
+group 26 13 CAVE_TOAD 1 guard or 24 15 or 22 14
+group 29 15 CAVE_TOAD 2 guard or 26 14 or 25 16
+group 24 19 CAVE_TOAD 1 guard or 23 15 or 24 24
+group 16 23 ADDER 2 hunt or 19 24 or 12 22
+group 10 28 SPORE_MOTH 2 flutter or 14 28 or 6 28
+group 26 26 ADDER 1 guard or 26 29 or 23 28
+group 27 30 SPORE_MOTH 1 flutter or 25 28 or 23 29
+# the mini-boss (v1.6, appended); 30,29 is wall, so the stairs are only
+# reached past her
+group 29 30 MIREBELLY 1 guard
+
+# v1.12: more traps (BAL-05b), always last in the table
+event 19 10 trap 1 TRAP_THORNS or 24 21 or 28 25
+event 25 25 rubble 1 RUBBLE or 29 26 or 23 13
+
+# v1.12 (BAL-29), more healing: always last in the table
+event 11 12 item MARIGOLD_LEAF 1 or 12 14 or 18 14
+event 27 25 item FRESH_PREY 1 or 24 27 or 28 27
