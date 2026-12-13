@@ -2,6 +2,16 @@
 
 **Deutsch** · [English](#english)
 
+## Screenshots / Spielimpressionen
+
+<table>
+<tr><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/title.png" alt="Title picture" width="400"></td><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/game.png" alt="Game view" width="400"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/fight.png" alt="Fight" width="400"></td><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/sheet.png" alt="Cat sheet" width="400"></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/map.png" alt="Map" width="400"></td><td><img src="https://raw.githubusercontent.com/Jungsis-Corner/thehumbeneath/v1.12-beta2/docs/img/en/pack.png" alt="Pack" width="400"></td></tr>
+</table>
+
+*Titelbild, Spielansicht, Kampf, Katzentafel, Karte, Beutel – echte Bilder aus dem Spiel (Mode 8, 256 × 256). / Title picture, game view, fight, cat sheet, map, pack – real screens from the game (Mode 8, 256 × 256).*
+
 ## Deutsch
 
 Ein rundenbasiertes Rollenspiel in der Ich-Perspektive für den Sinclair QL, komplett in 68000-Assembler. Mit dem Tauwetter kam das Summen: ein tiefer Ton unter dem Moor, den nur junge Katzen hören. Vier von ihnen steigen hinab – durch acht Ebenen mit Rätseln, Gefahren und mehreren Enden.
